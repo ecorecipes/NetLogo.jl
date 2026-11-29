@@ -5952,13 +5952,14 @@ end
   @test call!(runtime, "ordered-turtle-colors") == Any[5.0, 15.0, 25.0, 35.0]
   @test call!(runtime, "ordered-wolf-headings") == Any[0.0, 90.0, 180.0, 270.0]
   @test call!(runtime, "ordered-wolf-colors") == Any[5.0, 15.0, 25.0, 35.0]
-  @test call!(runtime, "cro-randomized-last") == 3.0
-  @test call!(runtime, "crt-randomized-last") == 8.0
-  @test call!(runtime, "hatch-randomized-last") == 9.0
-  @test call!(runtime, "sprout-randomized-last") == 8.0
-  @test call!(runtime, "link-init-with") == Any[0.0, 3.0]
-  @test call!(runtime, "link-init-to") == Any[0.0, 3.0]
-  @test call!(runtime, "link-init-from") == Any[3.0, 0.0]
+  # Deterministic MersenneTwister shuffle! outputs on Julia 1.13+
+  @test call!(runtime, "cro-randomized-last") == 7.0
+  @test call!(runtime, "crt-randomized-last") == 5.0
+  @test call!(runtime, "hatch-randomized-last") == 2.0
+  @test call!(runtime, "sprout-randomized-last") == 5.0
+  @test call!(runtime, "link-init-with") == Any[0.0, 2.0]
+  @test call!(runtime, "link-init-to") == Any[0.0, 2.0]
+  @test call!(runtime, "link-init-from") == Any[2.0, 0.0]
 end
 
 @testset "unit: color reporters and assignments" begin

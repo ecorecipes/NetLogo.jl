@@ -3362,8 +3362,9 @@ end
   @test runtime.world.observer.globals["ORDERED-COLORS"] == Any[5.0, 15.0, 25.0, 35.0]
   @test runtime.world.observer.globals["BREED-HEADINGS"] == Any[0.0, 90.0, 180.0, 270.0]
   @test runtime.world.observer.globals["BREED-COLORS"] == Any[5.0, 15.0, 25.0, 35.0]
-  @test runtime.world.observer.globals["RANDOM-SUMMARY"] == Any[3.0, 9.0, 8.0]
-  @test runtime.world.observer.globals["LINK-SUMMARY"] == Any[Any[0.0, 3.0], Any[0.0, 3.0], Any[3.0, 0.0]]
+  # Deterministic MersenneTwister shuffle! outputs on Julia 1.13+
+  @test runtime.world.observer.globals["RANDOM-SUMMARY"] == Any[7.0, 2.0, 5.0]
+  @test runtime.world.observer.globals["LINK-SUMMARY"] == Any[Any[0.0, 2.0], Any[0.0, 2.0], Any[2.0, 0.0]]
 end
 
 @testset "integration: color compatibility" begin

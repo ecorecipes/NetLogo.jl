@@ -25,7 +25,7 @@ julia> using Pkg
 julia> Pkg.add(url="https://github.com/ecorecipes/NetLogo.jl")
 ```
 
-`NetLogo.jl` currently targets Julia 1.12.
+`NetLogo.jl` currently targets Julia 1.13.
 
 ## Quick start
 
