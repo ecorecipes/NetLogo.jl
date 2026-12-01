@@ -1,6 +1,6 @@
 name = "NetLogo"
 uuid = "47cc7e5d-7da3-4641-94e9-7875483e9d6c"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Simon Frost"]
 description = "Headless-first Julia implementation of the NetLogo language and runtime"
 
@@ -44,7 +44,7 @@ GeometryOps = "0.1.38"
 Graphs = "1.14.0"
 HTTP = "1.10.17"
 ImageIO = "0.6.9"
-JSON = "1.5.0"
+JSON = "0.21, 1"
 LibGEOS = "0.9.7"
 LinearAlgebra = "1.11"
 Proj = "1.9.0"
