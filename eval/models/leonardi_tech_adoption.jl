@@ -13,11 +13,11 @@ model_name(::LeonardiTechAdoptionModel) = "Leonardi Tech Adoption"
 n_ticks(::LeonardiTechAdoptionModel) = 100
 tracked_globals(::LeonardiTechAdoptionModel) = [
     "count people with [not empty? usage]",
-    "count people with [persistence > 0]"
+    "count people with [persistence > 0]",
 ]
 
 function world_dims(::LeonardiTechAdoptionModel)
-    return (min_pxcor=-16, max_pxcor=16, min_pycor=-16, max_pycor=16)
+    return (min_pxcor = -16, max_pxcor = 16, min_pycor = -16, max_pycor = 16)
 end
 
 topology(::LeonardiTechAdoptionModel) = (false, false)

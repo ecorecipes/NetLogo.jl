@@ -1,7 +1,7 @@
 using Documenter
 using NetLogo
 
-Documenter.DocMeta.setdocmeta!(NetLogo, :DocTestSetup, :(using NetLogo); recursive=true)
+Documenter.DocMeta.setdocmeta!(NetLogo, :DocTestSetup, :(using NetLogo); recursive = true)
 
 const REPO_URL = "https://github.com/ecorecipes/NetLogo.jl"
 const REPO = Documenter.Remotes.GitHub("ecorecipes", "NetLogo.jl")

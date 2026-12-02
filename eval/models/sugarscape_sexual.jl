@@ -12,7 +12,7 @@ n_ticks(::SugarscapeSexualModel) = 200
 tracked_globals(::SugarscapeSexualModel) = ["count turtles"]
 
 function world_dims(::SugarscapeSexualModel)
-    return (min_pxcor=0, max_pxcor=49, min_pycor=0, max_pycor=49)
+    return (min_pxcor = 0, max_pxcor = 49, min_pycor = 0, max_pycor = 49)
 end
 
 function setup_commands(::SugarscapeSexualModel)

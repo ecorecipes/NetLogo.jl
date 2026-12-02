@@ -13,7 +13,7 @@ n_ticks(::SimpleMarketTableModel) = 200
 tracked_globals(::SimpleMarketTableModel) = ["count shoppers", "sum [paces] of shoppers"]
 
 function world_dims(::SimpleMarketTableModel)
-    return (min_pxcor=-16, max_pxcor=16, min_pycor=-16, max_pycor=16)
+    return (min_pxcor = -16, max_pxcor = 16, min_pycor = -16, max_pycor = 16)
 end
 
 function setup_commands(::SimpleMarketTableModel)

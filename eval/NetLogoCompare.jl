@@ -15,64 +15,64 @@ and the reference Java/Scala NetLogo implementation.
 module NetLogoCompare
 
 export AbstractBenchmarkModel, ComparisonReport, CalibratedReport,
-       compare_model, compare_model_calibrated,
-       print_report, print_calibrated_report, save_csv, save_calibrated_csv,
-       model_name, netlogo_code, nlogo_source, n_ticks, tracked_globals,
-       pre_setup_commands, topology, world_dims, setup_files,
-       SIRModel, WolfSheepModel, DiffusionModel, FireModel,
-       SchellingModel, VirusModel,
-       # Library models
-       SegregationModel, WealthDistModel, ElFarolModel, BirthRatesModel,
-       PartyModel, DecayModel, TumorModel, IsingModel, ClimateModel,
-       TeamAssemblyModel, AntsModel,
-       # netlogomas models
-       ParetoLearnModel, CoinModel, AntSystemModel, MarriageModel, MailmenModel,
-       # model-zoo models
-       ContactProcessModel, GrassBrushTreesModel, IPDModel, VoterModel, FirePercolationModel,
-       # modsoc models
-       ParticlesModel, ModsocSegregationModel, ContagionSIModel, ContagionSIRModel,
-       OpinionBCModel, PDSimpleModel, CoordinationModel, BayesianModel, Coordination2GroupsModel,
-       # ClassModels
-       BeingGreenModel, LanguageBordersModel, TourismModel, CivilizationGrowthModel,
-       UnitCohesionModel, DatingModel,
-       # GIS ClassModels
-       BombScenarioModel, MultidrugResistantModel, HikingElevationModel,
-        DiffusionOfHIVModel, SleuthModel, RiseOfRadicalismModel,
-        # Extension models (table, matrix, rnd, nw, profiler, csv)
-        CropRotationModel, RationalEvolvingPDModel, SearchPathModel,
-        BullwhipEffectModel, InfiniteLifeModel, ResilientTeamModel,
-         PrivacyOpinionModel, ArtificialEconomyModel, VoronoiVoterModel,
-         CyberspaceOpinionModel, ABTgcModel,
-          # Modeling Commons new candidates
-          EvolutionOfNormsModel, LassaVirusModel, AxelrodCulturalModel,
-          EthnocentrismModel, MousetrapsModel, FireBenchmarkModel,
-          # Modeling Commons classic models
-          DaisyworldModel, DLAModel, DLASimpleModel, BoilingModel, SolidDiffusionModel, FlockingModel,
-          SandModel, RopeModel, PolymerDynamicsModel, ThermostatModel,
-          CrystallizationModel, MimicryModel,
-         # NW extension eval wrappers
-         SuperDiffuserModel, DrugUseModel, ProductsModel, SocialInfluenceModel,
-         ParticipatoryDisinformationModel, InfoDiffusionModel,
-         RecruitingSupportersModel, GisHillClimberModel, GisBurkinaModel, RhinoPoachingModel,
-         # Additional NW extension models
-         MinorityBeliefModel, SlowSpreadModel, SpreadingGroupsModel, RecruitingModel,
-         FakeNewsModel,
-         # Additional extension models (nw, table, rnd)
-         FlockingNetworkModel, MisinformationSBFCModel, SimpleMarketModel,
-         SpatialAttitudeModel, ContagionNWModel, DiffusionNetworkModel,
-         # Array/Matrix extension models
-         MinimalSISModel, CulturalDiffusionModel, SugarscapeCultureModel,
-         CompetitionLearningModel,
-         # Table/Array combo + Table models
-         BabySittingModel, WisdomCrowdModel, FungalBioremediationModel,
-         # nw+bitstring, matrix+rnd, rnd extension models
-         ParticipatoryDisinfoModel, BlackBoxModel, SpatialOpinionModel,
-         # table:group-agents, nw generators+modularity, nw network dynamics
-         ForestDewdneyModel, SocialNetworkDiffusionModel, DrugUseOverdoseModel,
-         # nw weak-component-clusters+metrics, table:remove in go loop
-         RecruitingMovementModel, SimpleMarketRandomModel,
-         # CSV extension models (csv:from-file, csv:to-file, csv:from-row with file-open)
-         CsvPopulationModel, CsvNetworkForagingModel
+    compare_model, compare_model_calibrated,
+    print_report, print_calibrated_report, save_csv, save_calibrated_csv,
+    model_name, netlogo_code, nlogo_source, n_ticks, tracked_globals,
+    pre_setup_commands, topology, world_dims, setup_files,
+    SIRModel, WolfSheepModel, DiffusionModel, FireModel,
+    SchellingModel, VirusModel,
+    # Library models
+    SegregationModel, WealthDistModel, ElFarolModel, BirthRatesModel,
+    PartyModel, DecayModel, TumorModel, IsingModel, ClimateModel,
+    TeamAssemblyModel, AntsModel,
+    # netlogomas models
+    ParetoLearnModel, CoinModel, AntSystemModel, MarriageModel, MailmenModel,
+    # model-zoo models
+    ContactProcessModel, GrassBrushTreesModel, IPDModel, VoterModel, FirePercolationModel,
+    # modsoc models
+    ParticlesModel, ModsocSegregationModel, ContagionSIModel, ContagionSIRModel,
+    OpinionBCModel, PDSimpleModel, CoordinationModel, BayesianModel, Coordination2GroupsModel,
+    # ClassModels
+    BeingGreenModel, LanguageBordersModel, TourismModel, CivilizationGrowthModel,
+    UnitCohesionModel, DatingModel,
+    # GIS ClassModels
+    BombScenarioModel, MultidrugResistantModel, HikingElevationModel,
+    DiffusionOfHIVModel, SleuthModel, RiseOfRadicalismModel,
+    # Extension models (table, matrix, rnd, nw, profiler, csv)
+    CropRotationModel, RationalEvolvingPDModel, SearchPathModel,
+    BullwhipEffectModel, InfiniteLifeModel, ResilientTeamModel,
+    PrivacyOpinionModel, ArtificialEconomyModel, VoronoiVoterModel,
+    CyberspaceOpinionModel, ABTgcModel,
+    # Modeling Commons new candidates
+    EvolutionOfNormsModel, LassaVirusModel, AxelrodCulturalModel,
+    EthnocentrismModel, MousetrapsModel, FireBenchmarkModel,
+    # Modeling Commons classic models
+    DaisyworldModel, DLAModel, DLASimpleModel, BoilingModel, SolidDiffusionModel, FlockingModel,
+    SandModel, RopeModel, PolymerDynamicsModel, ThermostatModel,
+    CrystallizationModel, MimicryModel,
+    # NW extension eval wrappers
+    SuperDiffuserModel, DrugUseModel, ProductsModel, SocialInfluenceModel,
+    ParticipatoryDisinformationModel, InfoDiffusionModel,
+    RecruitingSupportersModel, GisHillClimberModel, GisBurkinaModel, RhinoPoachingModel,
+    # Additional NW extension models
+    MinorityBeliefModel, SlowSpreadModel, SpreadingGroupsModel, RecruitingModel,
+    FakeNewsModel,
+    # Additional extension models (nw, table, rnd)
+    FlockingNetworkModel, MisinformationSBFCModel, SimpleMarketModel,
+    SpatialAttitudeModel, ContagionNWModel, DiffusionNetworkModel,
+    # Array/Matrix extension models
+    MinimalSISModel, CulturalDiffusionModel, SugarscapeCultureModel,
+    CompetitionLearningModel,
+    # Table/Array combo + Table models
+    BabySittingModel, WisdomCrowdModel, FungalBioremediationModel,
+    # nw+bitstring, matrix+rnd, rnd extension models
+    ParticipatoryDisinfoModel, BlackBoxModel, SpatialOpinionModel,
+    # table:group-agents, nw generators+modularity, nw network dynamics
+    ForestDewdneyModel, SocialNetworkDiffusionModel, DrugUseOverdoseModel,
+    # nw weak-component-clusters+metrics, table:remove in go loop
+    RecruitingMovementModel, SimpleMarketRandomModel,
+    # CSV extension models (csv:from-file, csv:to-file, csv:from-row with file-open)
+    CsvPopulationModel, CsvNetworkForagingModel
 
 using Statistics
 using Printf
@@ -94,10 +94,12 @@ function netlogo_dir()
                 return c
             end
         end
-        error("""NetLogo installation not found.
-Set NetLogoCompare.NETLOGO_DIR[] = "/path/to/NetLogo-6.4.0-64" """)
+        error(
+            """NetLogo installation not found.
+            Set NetLogoCompare.NETLOGO_DIR[] = "/path/to/NetLogo-6.4.0-64" """
+        )
     end
-    NETLOGO_DIR[]
+    return NETLOGO_DIR[]
 end
 
 # ── Abstract model protocol ───────────────────────────────────────────
@@ -127,7 +129,7 @@ function model_name end
 extra_shapes(::AbstractBenchmarkModel) = ""
 
 """Create auxiliary files (e.g. CSV data) in the given directory before running.
-   Called for both Julia and Java runners. Default: no files needed."""
+Called for both Julia and Java runners. Default: no files needed."""
 setup_files(::AbstractBenchmarkModel, ::AbstractString) = nothing
 
 """Return world dimensions as (min_px, max_px, min_py, max_py). Default: -16..16."""
@@ -138,7 +140,7 @@ topology(::AbstractBenchmarkModel) = (true, true)
 
 function runtime_topology_mode(NetLogo::Module, model::AbstractBenchmarkModel)
     wrap_x, wrap_y = topology(model)
-    if wrap_x
+    return if wrap_x
         wrap_y ? getfield(NetLogo, :Torus) : getfield(NetLogo, :VerticalCylinder)
     else
         wrap_y ? getfield(NetLogo, :HorizontalCylinder) : getfield(NetLogo, :BoxTopology)
@@ -160,9 +162,9 @@ project_root() = normpath(joinpath(@__DIR__, "..", ".."))
 modelingcommons_root() = joinpath(project_root(), "modelingcommons")
 
 function nlogo_sections(source::AbstractString)
-    parts = split(String(source), SEP; keepempty=true)
+    parts = split(String(source), SEP; keepempty = true)
     length(parts) >= 11 || error("Source does not look like a full .nlogo model")
-    parts
+    return parts
 end
 
 nlogo_section(source::AbstractString, index::Int) = nlogo_sections(source)[index]
@@ -170,11 +172,11 @@ nlogo_section(source::AbstractString, index::Int) = nlogo_sections(source)[index
 function replace_nlogo_section(source::AbstractString, index::Int, replacement::AbstractString)
     parts = nlogo_sections(source)
     parts[index] = "\n" * String(replacement) * "\n"
-    join(parts, SEP)
+    return join(parts, SEP)
 end
 
 function full_nlogo_source(model::FileBenchmarkModel)
-    read(nlogo_path(model), String)
+    return read(nlogo_path(model), String)
 end
 
 function ensure_random_seed_inputbox(source::AbstractString)
@@ -185,33 +187,34 @@ function ensure_random_seed_inputbox(source::AbstractString)
     (has_random_seed_global || has_random_seed_widget) && return String(source)
 
     inputbox = """INPUTBOX
-10
-460
-170
-520
-randomSeed
-0.0
-1
-0
-Number
-"""
+    10
+    460
+    170
+    520
+    randomSeed
+    0.0
+    1
+    0
+    Number
+    """
     replacement = isempty(widgets) ? inputbox : widgets * "\n\n" * inputbox
-    replace_nlogo_section(source, 2, replacement)
+    return replace_nlogo_section(source, 2, replacement)
 end
 
 function turtle_shapes_text(model::AbstractBenchmarkModel)
-    extra_shapes(model)
+    return extra_shapes(model)
 end
 
 function turtle_shapes_text(model::FileBenchmarkModel)
-    strip(nlogo_section(full_nlogo_source(model), 4))
+    return strip(nlogo_section(full_nlogo_source(model), 4))
 end
 
 function build_behaviorspace_xml(
-    model::AbstractBenchmarkModel;
-    fixed_seed::Union{Nothing, Int}=nothing,
-    seed_values::Union{Nothing, Vector{Int}}=nothing,
-    seed_placeholder::Bool=false)
+        model::AbstractBenchmarkModel;
+        fixed_seed::Union{Nothing, Int} = nothing,
+        seed_values::Union{Nothing, Vector{Int}} = nothing,
+        seed_placeholder::Bool = false
+    )
     metrics = join(["    <metric>$g</metric>" for g in tracked_globals(model)], "\n")
     metric_block = isempty(metrics) ? "" : metrics * "\n"
     pre_cmds = strip(pre_setup_commands(model))
@@ -223,23 +226,23 @@ function build_behaviorspace_xml(
     if seed_values !== nothing
         values = join(["      <value value=\"$seed\"/>" for seed in seed_values], "\n")
         seed_block = """    <enumeratedValueSet variable="randomSeed">
-$values
-    </enumeratedValueSet>
-"""
+        $values
+            </enumeratedValueSet>
+        """
     elseif seed_placeholder && fixed_seed === nothing
         seed_block = """    <enumeratedValueSet variable="randomSeed">
-      __SEEDS_PLACEHOLDER__
-    </enumeratedValueSet>
-"""
+              __SEEDS_PLACEHOLDER__
+            </enumeratedValueSet>
+        """
     end
-    """<experiments>
-  <experiment name="benchmark" repetitions="1" runMetricsEveryStep="true">
-    <setup>$(setup_block)</setup>
-    <go>$(go_proc)</go>
-    <timeLimit steps="$(n_ticks(model))"/>
-$(metric_block)$(seed_block)  </experiment>
-</experiments>
-"""
+    return """<experiments>
+      <experiment name="benchmark" repetitions="1" runMetricsEveryStep="true">
+        <setup>$(setup_block)</setup>
+        <go>$(go_proc)</go>
+        <timeLimit steps="$(n_ticks(model))"/>
+    $(metric_block)$(seed_block)  </experiment>
+    </experiments>
+    """
 end
 
 netlogo_code(model::FileBenchmarkModel) = strip(nlogo_section(full_nlogo_source(model), 1))
@@ -248,7 +251,7 @@ function nlogo_source(model::FileBenchmarkModel)
     source = full_nlogo_source(model)
     source = replace_nlogo_section(source, 5, "NetLogo 6.4.0")
     source = ensure_random_seed_inputbox(source)
-    replace_nlogo_section(source, 8, build_behaviorspace_xml(model; seed_placeholder=true))
+    return replace_nlogo_section(source, 8, build_behaviorspace_xml(model; seed_placeholder = true))
 end
 
 """Build a well-formed .nlogo file with BehaviorSpace experiment."""
@@ -269,33 +272,35 @@ function nlogo_source(model::AbstractBenchmarkModel)
     #   min-pxcor, max-pxcor, min-pycor, max-pycor, ?, ?, tick-on, tick-label, framerate
     wx = wrap_x ? 1 : 0
     wy = wrap_y ? 1 : 0
-    print(buf, """GRAPHICS-WINDOW
-210
-10
-649
-450
--1
--1
-13.0
-1
-10
-1
-1
-1
-0
-$(wx)
-$(wy)
-1
-$(min_px)
-$(max_px)
-$(min_py)
-$(max_py)
-1
-1
-1
-ticks
-30.0
-""")
+    print(
+        buf, """GRAPHICS-WINDOW
+        210
+        10
+        649
+        450
+        -1
+        -1
+        13.0
+        1
+        10
+        1
+        1
+        1
+        0
+        $(wx)
+        $(wy)
+        1
+        $(min_px)
+        $(max_px)
+        $(min_py)
+        $(max_py)
+        1
+        1
+        1
+        ticks
+        30.0
+        """
+    )
 
     # Only add INPUTBOX for randomSeed if not already in the model's globals declaration
     if !occursin(r"globals\s*\[.*\brandomSeed\b"si, code)
@@ -308,59 +313,61 @@ ticks
 
     # Section 4: Turtle shapes
     print(buf, SEP, "\n")
-    print(buf, """default
-true
-0
-Polygon -7500403 true true 150 5 40 250 150 205 260 250
+    print(
+        buf, """default
+        true
+        0
+        Polygon -7500403 true true 150 5 40 250 150 205 260 250
 
-circle
-false
-0
-Circle -7500403 true true 0 0 300
+        circle
+        false
+        0
+        Circle -7500403 true true 0 0 300
 
-square
-false
-0
-Rectangle -7500403 true true 30 30 270 270
+        square
+        false
+        0
+        Rectangle -7500403 true true 30 30 270 270
 
-bug
-true
-0
-Circle -7500403 true true 96 182 108
-Circle -7500403 true true 110 127 80
-Circle -7500403 true true 110 75 80
-Line -7500403 true 150 100 80 30
-Line -7500403 true 150 100 220 30
+        bug
+        true
+        0
+        Circle -7500403 true true 96 182 108
+        Circle -7500403 true true 110 127 80
+        Circle -7500403 true true 110 75 80
+        Line -7500403 true 150 100 80 30
+        Line -7500403 true 150 100 220 30
 
-triangle
-false
-0
-Polygon -7500403 true true 150 30 15 255 285 255
+        triangle
+        false
+        0
+        Polygon -7500403 true true 150 30 15 255 285 255
 
-arrow
-true
-0
-Polygon -7500403 true true 150 0 0 150 105 150 105 293 195 293 195 150 300 150
+        arrow
+        true
+        0
+        Polygon -7500403 true true 150 0 0 150 105 150 105 293 195 293 195 150 300 150
 
-person
-false
-0
-Circle -7500403 true true 110 5 80
-Polygon -7500403 true true 105 90 120 195 90 285 105 300 135 300 150 225 165 300 195 300 210 285 180 195 195 90
-Rectangle -7500403 true true 127 79 172 94
-Polygon -7500403 true true 195 90 240 150 225 180 165 105
-Polygon -7500403 true true 105 90 60 150 75 180 135 105
+        person
+        false
+        0
+        Circle -7500403 true true 110 5 80
+        Polygon -7500403 true true 105 90 120 195 90 285 105 300 135 300 150 225 165 300 195 300 210 285 180 195 195 90
+        Rectangle -7500403 true true 127 79 172 94
+        Polygon -7500403 true true 195 90 240 150 225 180 165 105
+        Polygon -7500403 true true 105 90 60 150 75 180 135 105
 
-star
-false
-0
-Polygon -7500403 true true 151 1 185 108 298 108 207 175 242 282 151 216 59 282 94 175 3 108 116 108
+        star
+        false
+        0
+        Polygon -7500403 true true 151 1 185 108 298 108 207 175 242 282 151 216 59 282 94 175 3 108 116 108
 
-mouse side
-false
-0
-Circle -7500403 true true 0 0 300
-""")
+        mouse side
+        false
+        0
+        Circle -7500403 true true 0 0 300
+        """
+    )
     if !isempty(extra_shapes(model))
         print(buf, "\n", extra_shapes(model), "\n")
     end
@@ -379,7 +386,7 @@ Circle -7500403 true true 0 0 300
 
     # Section 8: BehaviorSpace XML
     print(buf, SEP, "\n")
-    print(buf, build_behaviorspace_xml(model; seed_placeholder=true))
+    print(buf, build_behaviorspace_xml(model; seed_placeholder = true))
 
     # Section 9: HubNet client (empty)
     print(buf, SEP, "\n")
@@ -387,24 +394,26 @@ Circle -7500403 true true 0 0 300
 
     # Section 10: Link shapes
     print(buf, SEP, "\n")
-    print(buf, """default
-0.0
--0.2 0 0.0 1.0
-0.0 1 1.0 0.0
-0.2 0 0.0 1.0
-link direction
-true
-0
-Line -7500403 true 150 150 90 180
-Line -7500403 true 150 150 210 180
-""")
+    print(
+        buf, """default
+        0.0
+        -0.2 0 0.0 1.0
+        0.0 1 1.0 0.0
+        0.2 0 0.0 1.0
+        link direction
+        true
+        0
+        Line -7500403 true 150 150 90 180
+        Line -7500403 true 150 150 210 180
+        """
+    )
 
     # Section 11: Model settings
     print(buf, SEP, "\n")
     print(buf, "0\n")
     print(buf, SEP, "\n")
 
-    String(take!(buf))
+    return String(take!(buf))
 end
 
 # ── Data structures ───────────────────────────────────────────────────
@@ -474,7 +483,7 @@ function run_julia_trajectories(model::AbstractBenchmarkModel, seeds::Vector{Int
     NetLogo = Base.require(Main, :NetLogo)
     compile_fn = getfield(NetLogo, :compile_model)
     runtime_fn = getfield(NetLogo, :create_runtime)
-    call_fn    = getfield(NetLogo, Symbol("call!"))
+    call_fn = getfield(NetLogo, Symbol("call!"))
     run_commands_fn = getfield(NetLogo, Symbol("run_commands!"))
 
     source = model isa FileBenchmarkModel ? full_nlogo_source(model) : netlogo_code(model)
@@ -490,7 +499,7 @@ function run_julia_trajectories(model::AbstractBenchmarkModel, seeds::Vector{Int
     compiled = if source_path === nothing
         Base.invokelatest(compile_fn, source)
     else
-        Base.invokelatest(compile_fn, source; source_path=source_path)
+        Base.invokelatest(compile_fn, source; source_path = source_path)
     end
     trajectories = TrajectoryData[]
 
@@ -508,49 +517,52 @@ function run_julia_trajectories(model::AbstractBenchmarkModel, seeds::Vector{Int
     saved_cwd = pwd()
 
     try
-    cd(tmpdir)
+        cd(tmpdir)
 
-    for seed in seeds
-        rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                        min_pxcor=min_px, max_pxcor=max_px,
-                        min_pycor=min_py, max_pycor=max_py,
-                        topology=topology_mode)
-        isempty(pre_setup) || Base.invokelatest(run_commands_fn, rt, pre_setup)
-        Base.invokelatest(run_commands_fn, rt, "random-seed $seed")
-        Base.invokelatest(call_fn, rt, setup_proc)
+        for seed in seeds
+            rt = Base.invokelatest(
+                runtime_fn, compiled; seed = seed,
+                min_pxcor = min_px, max_pxcor = max_px,
+                min_pycor = min_py, max_pycor = max_py,
+                topology = topology_mode
+            )
+            isempty(pre_setup) || Base.invokelatest(run_commands_fn, rt, pre_setup)
+            Base.invokelatest(run_commands_fn, rt, "random-seed $seed")
+            Base.invokelatest(call_fn, rt, setup_proc)
 
-        tick_nums = Int[0]
-        vals = Dict{String, Vector{Float64}}(
-            g => Float64[_read_tracked_global(rt, g, runresult_fn)]
-            for g in globals)
-
-        for t in 1:ticks_n
-            stopped = Base.invokelatest(call_fn, rt, go_proc)
-            push!(tick_nums, t)
-            for g in globals
-                push!(vals[g], _read_tracked_global(rt, g, runresult_fn))
-            end
-            if stopped === true
-                # Model called stop — fill remaining ticks with final values
-                for t2 in (t+1):ticks_n
-                    push!(tick_nums, t2)
+            tick_nums = Int[0]
+            vals = Dict{String, Vector{Float64}}(
+                g => Float64[_read_tracked_global(rt, g, runresult_fn)]
                     for g in globals
-                        push!(vals[g], last(vals[g]))
-                    end
-                end
-                break
-            end
-        end
+            )
 
-        push!(trajectories, TrajectoryData(seed, tick_nums, vals))
-    end
+            for t in 1:ticks_n
+                stopped = Base.invokelatest(call_fn, rt, go_proc)
+                push!(tick_nums, t)
+                for g in globals
+                    push!(vals[g], _read_tracked_global(rt, g, runresult_fn))
+                end
+                if stopped === true
+                    # Model called stop — fill remaining ticks with final values
+                    for t2 in (t + 1):ticks_n
+                        push!(tick_nums, t2)
+                        for g in globals
+                            push!(vals[g], last(vals[g]))
+                        end
+                    end
+                    break
+                end
+            end
+
+            push!(trajectories, TrajectoryData(seed, tick_nums, vals))
+        end
 
     finally
         cd(saved_cwd)
-        rm(tmpdir; recursive=true, force=true)
+        rm(tmpdir; recursive = true, force = true)
     end
 
-    trajectories
+    return trajectories
 end
 
 # ── Java runner via BehaviorSpace ─────────────────────────────────────
@@ -575,20 +587,20 @@ function run_java_trajectories(model::AbstractBenchmarkModel, seeds::Vector{Int}
 
     cmd = `bash $headless --model $nlogo_path --experiment benchmark --table $table_path --threads 1`
     try
-        run(pipeline(cmd, stderr=devnull))
+        run(pipeline(cmd, stderr = devnull))
     catch e
         # Try to read any output for diagnostics
         if isfile(table_path)
             @warn "Java runner had errors but produced output — attempting to parse"
         else
-            rm(tmpdir; recursive=true, force=true)
+            rm(tmpdir; recursive = true, force = true)
             rethrow(e)
         end
     end
 
     trajs = parse_behaviorsearch_csv(table_path, tracked_globals(model))
-    rm(tmpdir; recursive=true, force=true)
-    trajs
+    rm(tmpdir; recursive = true, force = true)
+    return trajs
 end
 
 function parse_behaviorsearch_csv(path::String, globals::Vector{String})
@@ -605,7 +617,7 @@ function parse_behaviorsearch_csv(path::String, globals::Vector{String})
     header_idx == 0 && error("Could not find CSV header in BehaviorSpace output")
 
     header = csv_split(lines[header_idx])
-    run_col  = findfirst(h -> occursin("run number", h), header)
+    run_col = findfirst(h -> occursin("run number", h), header)
     step_col = findfirst(h -> occursin("[step]", h), header)
     seed_col = findfirst(h -> occursin("randomSeed", h), header)
 
@@ -618,19 +630,21 @@ function parse_behaviorsearch_csv(path::String, globals::Vector{String})
     # Group data by run number
     runs = Dict{Int, Tuple{Int, Vector{Int}, Dict{String, Vector{Float64}}}}()
 
-    for i in (header_idx+1):length(lines)
+    for i in (header_idx + 1):length(lines)
         line = strip(lines[i])
         isempty(line) && continue
         fields = csv_split(line)
 
         run_num = tryparse(Int, fields[run_col])
-        step    = tryparse(Int, fields[step_col])
-        seed_v  = seed_col !== nothing ? tryparse(Int, fields[seed_col]) : 0
+        step = tryparse(Int, fields[step_col])
+        seed_v = seed_col !== nothing ? tryparse(Int, fields[seed_col]) : 0
         (run_num === nothing || step === nothing) && continue
 
         if !haskey(runs, run_num)
-            runs[run_num] = (something(seed_v, 0), Int[],
-                             Dict{String, Vector{Float64}}(g => Float64[] for g in globals))
+            runs[run_num] = (
+                something(seed_v, 0), Int[],
+                Dict{String, Vector{Float64}}(g => Float64[] for g in globals),
+            )
         end
 
         _, ticks, values = runs[run_num]
@@ -642,8 +656,10 @@ function parse_behaviorsearch_csv(path::String, globals::Vector{String})
         end
     end
 
-    [TrajectoryData(seed, ticks, vals)
-     for (_, (seed, ticks, vals)) in sort(collect(runs), by=first)]
+    return [
+        TrajectoryData(seed, ticks, vals)
+            for (_, (seed, ticks, vals)) in sort(collect(runs), by = first)
+    ]
 end
 
 function csv_split(line::AbstractString)
@@ -654,14 +670,17 @@ function csv_split(line::AbstractString)
         if in_q
             c == '"' ? (in_q = false) : write(buf, c)
         else
-            if c == '"'; in_q = true
-            elseif c == ','; push!(fields, String(take!(buf)))
-            else write(buf, c)
+            if c == '"'
+                in_q = true
+            elseif c == ','
+                push!(fields, String(take!(buf)))
+            else
+                write(buf, c)
             end
         end
     end
     push!(fields, String(take!(buf)))
-    fields
+    return fields
 end
 
 # ── Statistics ────────────────────────────────────────────────────────
@@ -673,7 +692,7 @@ function ks_statistic(a::Vector{Float64}, b::Vector{Float64})
     na, nb = length(sa), length(sb)
     (na == 0 || nb == 0) && return NaN
     all_v = sort(unique(vcat(sa, sb)))
-    maximum(abs(searchsortedlast(sa, v)/na - searchsortedlast(sb, v)/nb) for v in all_v)
+    return maximum(abs(searchsortedlast(sa, v) / na - searchsortedlast(sb, v) / nb) for v in all_v)
 end
 
 """Pearson correlation; returns NaN for constant/empty inputs."""
@@ -683,8 +702,8 @@ function pearson_r(x::Vector{Float64}, y::Vector{Float64})
     n = min(length(fx), length(fy))
     n < 2 && return NaN
     a, b = fx[1:n], fy[1:n]
-    (std(a) < 1e-15 || std(b) < 1e-15) && return (std(a) < 1e-15 && std(b) < 1e-15) ? 1.0 : NaN
-    cor(a, b)
+    (std(a) < 1.0e-15 || std(b) < 1.0e-15) && return (std(a) < 1.0e-15 && std(b) < 1.0e-15) ? 1.0 : NaN
+    return cor(a, b)
 end
 
 """
@@ -700,7 +719,7 @@ function ecdf_correlation(a::Vector{Float64}, b::Vector{Float64})
     length(pts) < 2 && return NaN
     ecdf_a = Float64[searchsortedlast(sa, v) / na for v in pts]
     ecdf_b = Float64[searchsortedlast(sb, v) / nb for v in pts]
-    pearson_r(ecdf_a, ecdf_b)
+    return pearson_r(ecdf_a, ecdf_b)
 end
 
 """
@@ -715,10 +734,10 @@ function qq_correlation(a::Vector{Float64}, b::Vector{Float64})
     (na < 3 || nb < 3) && return NaN
     # Interpolate both to common quantile grid
     n_pts = max(na, nb)
-    probs = range(0.0, 1.0, length=n_pts)
+    probs = range(0.0, 1.0, length = n_pts)
     qa = quantile_at.(Ref(sa), probs)
     qb = quantile_at.(Ref(sb), probs)
-    pearson_r(qa, qb)
+    return pearson_r(qa, qb)
 end
 
 """Linear interpolation quantile (like R's type=7)."""
@@ -729,7 +748,7 @@ function quantile_at(sorted::Vector{Float64}, p::Float64)
     h = (n - 1) * p + 1.0
     lo = clamp(floor(Int, h), 1, n)
     hi = clamp(lo + 1, 1, n)
-    sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo])
+    return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo])
 end
 
 # ── Maximum Mean Discrepancy (MMD) on trajectories ───────────────────
@@ -743,7 +762,7 @@ RBF kernel with the median heuristic for bandwidth selection.
 Each row of X (m×T) and Y (n×T) is a single trajectory of length T ticks.
 Returns the unbiased MMD² statistic and a permutation-test p-value.
 """
-function mmd_rbf(X::Matrix{Float64}, Y::Matrix{Float64}; n_perms::Int=500)
+function mmd_rbf(X::Matrix{Float64}, Y::Matrix{Float64}; n_perms::Int = 500)
     m, T = size(X)
     n = size(Y, 1)
     (m < 2 || n < 2) && return (NaN, NaN)
@@ -755,41 +774,41 @@ function mmd_rbf(X::Matrix{Float64}, Y::Matrix{Float64}; n_perms::Int=500)
 
     # Median heuristic: σ² = median of nonzero pairwise distances
     upper = Float64[]
-    for i in 1:N, j in (i+1):N
-        D2[i,j] > 0.0 && push!(upper, D2[i,j])
+    for i in 1:N, j in (i + 1):N
+        D2[i, j] > 0.0 && push!(upper, D2[i, j])
     end
     isempty(upper) && return (0.0, 1.0)
     sigma2 = median(upper)
-    sigma2 < 1e-30 && return (0.0, 1.0)
+    sigma2 < 1.0e-30 && return (0.0, 1.0)
 
     # Compute kernel matrix K (Gaussian RBF)
     K = exp.(-D2 ./ (2.0 * sigma2))
 
     # Unbiased MMD² from kernel matrix with index sets A=1:m, B=m+1:N
-    observed = _mmd2_from_kernel(K, 1:m, (m+1):N)
+    observed = _mmd2_from_kernel(K, 1:m, (m + 1):N)
 
     # Permutation test
     perm_count = 0
     idxs = collect(1:N)
     for _ in 1:n_perms
         shuffle!(idxs)
-        perm_val = _mmd2_from_kernel(K, @view(idxs[1:m]), @view(idxs[m+1:N]))
+        perm_val = _mmd2_from_kernel(K, @view(idxs[1:m]), @view(idxs[(m + 1):N]))
         perm_val >= observed && (perm_count += 1)
     end
     p_value = (perm_count + 1) / (n_perms + 1)   # +1 for continuity correction
 
-    (observed, p_value)
+    return (observed, p_value)
 end
 
 """Pairwise squared Euclidean distances between rows of X."""
 function _pairwise_sq_dists(X::Matrix{Float64})
     N = size(X, 1)
-    norms = sum(X .^ 2, dims=2)  # N×1
+    norms = sum(X .^ 2, dims = 2)  # N×1
     # ||xᵢ - xⱼ||² = ||xᵢ||² + ||xⱼ||² - 2 xᵢ·xⱼ
     D2 = norms .+ norms' .- 2.0 .* (X * X')
     # Clamp numerical noise
     D2 .= max.(D2, 0.0)
-    D2
+    return D2
 end
 
 """Unbiased MMD² given a pre-computed kernel matrix and index sets."""
@@ -811,7 +830,7 @@ function _mmd2_from_kernel(K::Matrix{Float64}, A, B)
     for i in A, j in B
         sum_AB += K[i, j]
     end
-    sum_AA / (m * (m - 1)) + sum_BB / (n * (n - 1)) - 2.0 * sum_AB / (m * n)
+    return sum_AA / (m * (m - 1)) + sum_BB / (n * (n - 1)) - 2.0 * sum_AB / (m * n)
 end
 
 """In-place Fisher-Yates shuffle."""
@@ -820,7 +839,7 @@ function shuffle!(v::Vector{Int})
         j = rand(1:i)
         v[i], v[j] = v[j], v[i]
     end
-    v
+    return v
 end
 
 """
@@ -831,8 +850,10 @@ m×T and n×T matrices, and compute MMD² with permutation p-value.
 Trajectories shorter than nticks are padded with their final value
 (appropriate for models that `stop` early — values are constant after stop).
 """
-function trajectory_mmd(jl::Vector{TrajectoryData}, jv::Vector{TrajectoryData},
-                        g::String, nticks::Int; n_perms::Int=500)
+function trajectory_mmd(
+        jl::Vector{TrajectoryData}, jv::Vector{TrajectoryData},
+        g::String, nticks::Int; n_perms::Int = 500
+    )
     T = nticks + 1   # include tick 0
     function extract_matrix(trajs)
         rows = Vector{Float64}[]
@@ -842,12 +863,12 @@ function trajectory_mmd(jl::Vector{TrajectoryData}, jv::Vector{TrajectoryData},
             push!(rows, series)
         end
         isempty(rows) && return Matrix{Float64}(undef, 0, 0)
-        reduce(vcat, [r' for r in rows])  # m × T
+        return reduce(vcat, [r' for r in rows])  # m × T
     end
     X = extract_matrix(jl)
     Y = extract_matrix(jv)
     (size(X, 1) < 2 || size(Y, 1) < 2) && return (NaN, NaN)
-    mmd_rbf(X, Y; n_perms=n_perms)
+    return mmd_rbf(X, Y; n_perms = n_perms)
 end
 
 function padded_trajectory_series(traj::TrajectoryData, g::String, nticks::Int)
@@ -862,11 +883,13 @@ function padded_trajectory_series(traj::TrajectoryData, g::String, nticks::Int)
         0 <= tick <= nticks || continue
         series[tick + 1] = Float64(values[i])
     end
-    series
+    return series
 end
 
-function compute_comparisons(jl::Vector{TrajectoryData}, jv::Vector{TrajectoryData},
-                             globals::Vector{String}, nticks::Int)
+function compute_comparisons(
+        jl::Vector{TrajectoryData}, jv::Vector{TrajectoryData},
+        globals::Vector{String}, nticks::Int
+    )
     comparisons = VariableComparison[]
     for g in globals
         jl_by_tick = [Float64[] for _ in 0:nticks]
@@ -876,19 +899,19 @@ function compute_comparisons(jl::Vector{TrajectoryData}, jv::Vector{TrajectoryDa
             series = padded_trajectory_series(traj, g, nticks)
             series === nothing && continue
             for t in 0:nticks
-                push!(jl_by_tick[t+1], series[t+1])
+                push!(jl_by_tick[t + 1], series[t + 1])
             end
         end
         for traj in jv
             series = padded_trajectory_series(traj, g, nticks)
             series === nothing && continue
             for t in 0:nticks
-                push!(jv_by_tick[t+1], series[t+1])
+                push!(jv_by_tick[t + 1], series[t + 1])
             end
         end
 
         safe_mean(x) = (f = filter(!isnan, x); isempty(f) ? NaN : mean(f))
-        safe_std(x)  = (f = filter(!isnan, x); length(f) < 2 ? 0.0 : std(f))
+        safe_std(x) = (f = filter(!isnan, x); length(f) < 2 ? 0.0 : std(f))
         safe_median(x) = (f = filter(!isnan, x); isempty(f) ? NaN : median(f))
 
         jl_m = safe_mean.(jl_by_tick)
@@ -914,27 +937,32 @@ function compute_comparisons(jl::Vector{TrajectoryData}, jv::Vector{TrajectoryDa
         final_jv = Float64[last(get(t.values, g, [NaN])) for t in jv]
 
         # MMD on full trajectories
-        mmd2, mmd_p = trajectory_mmd(jl, jv, g, nticks; n_perms=500)
+        mmd2, mmd_p = trajectory_mmd(jl, jv, g, nticks; n_perms = 500)
 
-        push!(comparisons, VariableComparison(
-            g, jl_m, jl_s, jv_m, jv_s,
-            mae, nmae, r_traj,
-            ks_statistic(final_jl, final_jv),
-            ecdf_correlation(final_jl, final_jv),
-            qq_correlation(final_jl, final_jv),
-            mmd2, mmd_p,
-            safe_mean(final_jl), safe_mean(final_jv),
-            safe_std(final_jl), safe_std(final_jv),
-            safe_median(final_jl), safe_median(final_jv)))
+        push!(
+            comparisons, VariableComparison(
+                g, jl_m, jl_s, jv_m, jv_s,
+                mae, nmae, r_traj,
+                ks_statistic(final_jl, final_jv),
+                ecdf_correlation(final_jl, final_jv),
+                qq_correlation(final_jl, final_jv),
+                mmd2, mmd_p,
+                safe_mean(final_jl), safe_mean(final_jv),
+                safe_std(final_jl), safe_std(final_jv),
+                safe_median(final_jl), safe_median(final_jv)
+            )
+        )
     end
-    comparisons
+    return comparisons
 end
 
 # ── Main entry point ──────────────────────────────────────────────────
 
-function compare_model(model::AbstractBenchmarkModel;
-                       n_reps::Int=20,
-                       seeds::Union{Nothing, Vector{Int}}=nothing)
+function compare_model(
+        model::AbstractBenchmarkModel;
+        n_reps::Int = 20,
+        seeds::Union{Nothing, Vector{Int}} = nothing
+    )
     actual_seeds = seeds !== nothing ? seeds : collect(1:n_reps)
     n = length(actual_seeds)
     nticks = n_ticks(model)
@@ -946,41 +974,41 @@ function compare_model(model::AbstractBenchmarkModel;
 
     println("\n▶ Running Julia implementation...")
     t_jl = @elapsed jl = run_julia_trajectories(model, actual_seeds)
-    @printf("  ✓ Julia: %.2f s (%.3f s/rep)\n", t_jl, t_jl/n)
+    @printf("  ✓ Julia: %.2f s (%.3f s/rep)\n", t_jl, t_jl / n)
 
     println("\n▶ Running Java implementation...")
     t_jv = @elapsed jv = run_java_trajectories(model, actual_seeds)
-    @printf("  ✓ Java:  %.2f s (%.3f s/rep)\n", t_jv, t_jv/n)
+    @printf("  ✓ Java:  %.2f s (%.3f s/rep)\n", t_jv, t_jv / n)
 
     println("\n▶ Computing statistical comparisons...")
     comps = compute_comparisons(jl, jv, tracked_globals(model), nticks)
 
-    ComparisonReport(model_name(model), n, nticks, actual_seeds, jl, jv, comps, t_jl, t_jv)
+    return ComparisonReport(model_name(model), n, nticks, actual_seeds, jl, jv, comps, t_jl, t_jv)
 end
 
 # ── Reporting ─────────────────────────────────────────────────────────
 
 function verdict(c::VariableComparison)
     final_exact =
-        (isnan(c.ks_statistic) || c.ks_statistic < 1e-8) &&
+        (isnan(c.ks_statistic) || c.ks_statistic < 1.0e-8) &&
         (isnan(c.ecdf_corr) || c.ecdf_corr > 0.999999) &&
         (isnan(c.qq_corr) || c.qq_corr > 0.999999) &&
         (isnan(c.mmd_pvalue) || c.mmd_pvalue > 0.05)
     # Deterministic/exact match: trajectory and final distribution agree
-    if c.nmae_mean_traj < 1e-8 && c.mae_mean_traj < 1e-8 && final_exact
+    if c.nmae_mean_traj < 1.0e-8 && c.mae_mean_traj < 1.0e-8 && final_exact
         return :exact
     end
     # Strong match: high trajectory correlation + low NMAE + MMD non-significant
-    traj_ok   = c.corr_mean_traj > 0.99
-    nmae_ok   = c.nmae_mean_traj < 0.10
-    ecdf_ok   = c.ecdf_corr > 0.90 || isnan(c.ecdf_corr)
-    ks_ok     = c.ks_statistic < 0.20
-    mmd_ok    = c.mmd_pvalue > 0.05 || isnan(c.mmd_pvalue)
+    traj_ok = c.corr_mean_traj > 0.99
+    nmae_ok = c.nmae_mean_traj < 0.1
+    ecdf_ok = c.ecdf_corr > 0.9 || isnan(c.ecdf_corr)
+    ks_ok = c.ks_statistic < 0.2
+    mmd_ok = c.mmd_pvalue > 0.05 || isnan(c.mmd_pvalue)
     if traj_ok && nmae_ok && (ecdf_ok || ks_ok) && mmd_ok
         return :pass
     end
     # Acceptable: decent trajectory correlation + moderate NMAE + MMD marginal
-    if c.corr_mean_traj > 0.95 && c.nmae_mean_traj < 0.20
+    if c.corr_mean_traj > 0.95 && c.nmae_mean_traj < 0.2
         return :marginal
     end
     return :divergent
@@ -992,9 +1020,11 @@ function print_report(r::ComparisonReport)
     println()
     println("┌──────────────────────────────────────────────────────────────────────────────┐")
     @printf("│  %s — %d reps × %d ticks\n", r.model_name, r.n_reps, r.n_ticks)
-    @printf("│  Julia: %.2fs  │  Java: %.2fs  │  Speedup: %.1f×\n",
-            r.julia_time_s, r.java_time_s,
-            r.java_time_s > 0 ? r.java_time_s / r.julia_time_s : NaN)
+    @printf(
+        "│  Julia: %.2fs  │  Java: %.2fs  │  Speedup: %.1f×\n",
+        r.julia_time_s, r.java_time_s,
+        r.java_time_s > 0 ? r.java_time_s / r.julia_time_s : NaN
+    )
     println("├──────────────────────────────────────────────────────────────────────────────┤")
     println("│  MEAN TRAJECTORY COMPARISON                                                 │")
     println("├──────────────────────┬──────────┬──────────┬──────────┬──────────┬───────────┤")
@@ -1002,9 +1032,11 @@ function print_report(r::ComparisonReport)
     println("├──────────────────────┼──────────┼──────────┼──────────┼──────────┼───────────┤")
     for c in r.comparisons
         v = verdict(c)
-        @printf("│  %-20s│ %8.3f │ %8.5f │ %8.5f │ %8.4f │    %s     │\n",
-                c.name[1:min(20,end)], c.mae_mean_traj, c.nmae_mean_traj,
-                c.corr_mean_traj, c.ks_statistic, verdict_symbol(v))
+        @printf(
+            "│  %-20s│ %8.3f │ %8.5f │ %8.5f │ %8.4f │    %s     │\n",
+            c.name[1:min(20, end)], c.mae_mean_traj, c.nmae_mean_traj,
+            c.corr_mean_traj, c.ks_statistic, verdict_symbol(v)
+        )
     end
     println("├──────────────────────┴──────────┴──────────┴──────────┴──────────┴───────────┤")
     println("│  TRAJECTORY MMD (RBF kernel, median heuristic, 500 permutations)             │")
@@ -1013,13 +1045,15 @@ function print_report(r::ComparisonReport)
     println("├──────────────────────┼──────────────┼──────────────┼─────────────────────────┤")
     for c in r.comparisons
         interp = isnan(c.mmd_pvalue) ? "insufficient data" :
-                 c.mmd_pvalue > 0.10 ? "✓ not significant" :
-                 c.mmd_pvalue > 0.05 ? "~ borderline"      :
-                 c.mmd_pvalue > 0.01 ? "⚠ significant"     : "✗ highly significant"
+            c.mmd_pvalue > 0.1 ? "✓ not significant" :
+            c.mmd_pvalue > 0.05 ? "~ borderline" :
+            c.mmd_pvalue > 0.01 ? "⚠ significant" : "✗ highly significant"
         mmd_str = isnan(c.mmd_stat) ? "    N/A " : @sprintf("%12.6f", c.mmd_stat)
-        p_str   = isnan(c.mmd_pvalue) ? "    N/A " : @sprintf("%12.4f", c.mmd_pvalue)
-        @printf("│  %-20s│ %s │ %s │  %-23s │\n",
-                c.name[1:min(20,end)], mmd_str, p_str, interp)
+        p_str = isnan(c.mmd_pvalue) ? "    N/A " : @sprintf("%12.4f", c.mmd_pvalue)
+        @printf(
+            "│  %-20s│ %s │ %s │  %-23s │\n",
+            c.name[1:min(20, end)], mmd_str, p_str, interp
+        )
     end
     println("├──────────────────────┴──────────────┴──────────────┴─────────────────────────┤")
     println("│  DISTRIBUTIONAL COMPARISON (final tick)                                      │")
@@ -1029,13 +1063,15 @@ function print_report(r::ComparisonReport)
     for c in r.comparisons
         jl_str = @sprintf("%.1f±%.1f [%.1f]", c.julia_final_mean, c.julia_final_std, c.julia_final_median)
         jv_str = @sprintf("%.1f±%.1f [%.1f]", c.java_final_mean, c.java_final_std, c.java_final_median)
-        @printf("│  %-20s│ %-21s │ %-21s │ %6.4f │\n",
-                c.name[1:min(20,end)], jl_str, jv_str, c.ecdf_corr)
+        @printf(
+            "│  %-20s│ %-21s │ %-21s │ %6.4f │\n",
+            c.name[1:min(20, end)], jl_str, jv_str, c.ecdf_corr
+        )
     end
     println("└──────────────────────┴───────────────────────┴───────────────────────┴────────┘")
 
     verdicts = verdict.(r.comparisons)
-    if all(v -> v in (:exact, :pass), verdicts)
+    return if all(v -> v in (:exact, :pass), verdicts)
         println("\n  ✅ PASS — All variables show compatible stochastic behavior")
     elseif all(v -> v != :divergent, verdicts)
         marginal = [c.name for (c, v) in zip(r.comparisons, verdicts) if v == :marginal]
@@ -1053,15 +1089,19 @@ function save_csv(r::ComparisonReport, path::String)
         println(io, "implementation,seed,tick,", join(globals, ","))
         for traj in r.julia_trajectories
             for (i, t) in enumerate(traj.ticks)
-                vals = [i <= length(get(traj.values, g, Float64[])) ?
-                        get(traj.values, g, Float64[])[i] : NaN for g in globals]
+                vals = [
+                    i <= length(get(traj.values, g, Float64[])) ?
+                        get(traj.values, g, Float64[])[i] : NaN for g in globals
+                ]
                 println(io, "julia,", traj.seed, ",", t, ",", join(vals, ","))
             end
         end
         for traj in r.java_trajectories
             for (i, t) in enumerate(traj.ticks)
-                vals = [i <= length(get(traj.values, g, Float64[])) ?
-                        get(traj.values, g, Float64[])[i] : NaN for g in globals]
+                vals = [
+                    i <= length(get(traj.values, g, Float64[])) ?
+                        get(traj.values, g, Float64[])[i] : NaN for g in globals
+                ]
                 println(io, "java,", traj.seed, ",", t, ",", join(vals, ","))
             end
         end
@@ -1069,23 +1109,27 @@ function save_csv(r::ComparisonReport, path::String)
     # Summary metrics
     summary_path = replace(path, ".csv" => "_summary.csv")
     open(summary_path, "w") do io
-        println(io, "variable,mae,nmae,corr_mean_traj,ks_stat,ecdf_corr,qq_corr,",
-                "mmd_stat,mmd_pvalue,",
-                "jl_final_mean,jv_final_mean,jl_final_std,jv_final_std,",
-                "jl_final_median,jv_final_median,verdict")
+        println(
+            io, "variable,mae,nmae,corr_mean_traj,ks_stat,ecdf_corr,qq_corr,",
+            "mmd_stat,mmd_pvalue,",
+            "jl_final_mean,jv_final_mean,jl_final_std,jv_final_std,",
+            "jl_final_median,jv_final_median,verdict"
+        )
         for c in r.comparisons
             v = verdict(c)
-            @printf(io, "%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%s\n",
-                    c.name, c.mae_mean_traj, c.nmae_mean_traj, c.corr_mean_traj,
-                    c.ks_statistic, c.ecdf_corr, c.qq_corr,
-                    c.mmd_stat, c.mmd_pvalue,
-                    c.julia_final_mean, c.java_final_mean,
-                    c.julia_final_std, c.java_final_std,
-                    c.julia_final_median, c.java_final_median, v)
+            @printf(
+                io, "%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%s\n",
+                c.name, c.mae_mean_traj, c.nmae_mean_traj, c.corr_mean_traj,
+                c.ks_statistic, c.ecdf_corr, c.qq_corr,
+                c.mmd_stat, c.mmd_pvalue,
+                c.julia_final_mean, c.java_final_mean,
+                c.julia_final_std, c.java_final_std,
+                c.julia_final_median, c.java_final_median, v
+            )
         end
     end
     println("  📁 Trajectories: $path")
-    println("  📁 Summary:      $summary_path")
+    return println("  📁 Summary:      $summary_path")
 end
 
 # ── Calibrated comparison (4-batch design) ───────────────────────────
@@ -1126,8 +1170,10 @@ struct CalibratedReport
 end
 
 """Compute BatchMetrics between two trajectory sets for one variable."""
-function batch_metrics(trajs_a::Vector{TrajectoryData}, trajs_b::Vector{TrajectoryData},
-                       g::String, nticks::Int)
+function batch_metrics(
+        trajs_a::Vector{TrajectoryData}, trajs_b::Vector{TrajectoryData},
+        g::String, nticks::Int
+    )
     safe_mean(x) = (f = filter(!isnan, x); isempty(f) ? NaN : mean(f))
 
     function mean_traj(trajs)
@@ -1136,10 +1182,10 @@ function batch_metrics(trajs_a::Vector{TrajectoryData}, trajs_b::Vector{Trajecto
             series = padded_trajectory_series(traj, g, nticks)
             series === nothing && continue
             for t in 0:nticks
-                push!(by_tick[t+1], series[t+1])
+                push!(by_tick[t + 1], series[t + 1])
             end
         end
-        safe_mean.(by_tick)
+        return safe_mean.(by_tick)
     end
 
     ma = mean_traj(trajs_a)
@@ -1160,16 +1206,18 @@ function batch_metrics(trajs_a::Vector{TrajectoryData}, trajs_b::Vector{Trajecto
 
     ks = ks_statistic(final_a, final_b)
     ecdf_r = ecdf_correlation(final_a, final_b)
-    mmd2, mmd_p = trajectory_mmd(trajs_a, trajs_b, g, nticks; n_perms=500)
+    mmd2, mmd_p = trajectory_mmd(trajs_a, trajs_b, g, nticks; n_perms = 500)
 
-    BatchMetrics(mae, nmae, r_mean, ks, ecdf_r, mmd2, mmd_p)
+    return BatchMetrics(mae, nmae, r_mean, ks, ecdf_r, mmd2, mmd_p)
 end
 
-function compare_model_calibrated(model::AbstractBenchmarkModel;
-                                  n_per_batch::Int=50)
+function compare_model_calibrated(
+        model::AbstractBenchmarkModel;
+        n_per_batch::Int = 50
+    )
     nticks = n_ticks(model)
     seeds_a = collect(1:n_per_batch)
-    seeds_b = collect(n_per_batch+1 : 2*n_per_batch)
+    seeds_b = collect((n_per_batch + 1):(2 * n_per_batch))
 
     println("╔══════════════════════════════════════════════════════════╗")
     println("║  Calibrated comparison: $(model_name(model))")
@@ -1179,18 +1227,18 @@ function compare_model_calibrated(model::AbstractBenchmarkModel;
     println("\n▶ Running Julia batch A (seeds 1-$n_per_batch)...")
     t_jl = @elapsed begin
         jl_a = run_julia_trajectories(model, seeds_a)
-        print("    ...batch B (seeds $(n_per_batch+1)-$(2*n_per_batch))...")
+        print("    ...batch B (seeds $(n_per_batch + 1)-$(2 * n_per_batch))...")
         jl_b = run_julia_trajectories(model, seeds_b)
     end
-    @printf("\n  ✓ Julia: %.2f s (%.3f s/rep)\n", t_jl, t_jl/(2*n_per_batch))
+    @printf("\n  ✓ Julia: %.2f s (%.3f s/rep)\n", t_jl, t_jl / (2 * n_per_batch))
 
     println("\n▶ Running Java batch A (seeds 1-$n_per_batch)...")
     t_jv = @elapsed begin
         jv_a = run_java_trajectories(model, seeds_a)
-        print("    ...batch B (seeds $(n_per_batch+1)-$(2*n_per_batch))...")
+        print("    ...batch B (seeds $(n_per_batch + 1)-$(2 * n_per_batch))...")
         jv_b = run_java_trajectories(model, seeds_b)
     end
-    @printf("\n  ✓ Java:  %.2f s (%.3f s/rep)\n", t_jv, t_jv/(2*n_per_batch))
+    @printf("\n  ✓ Java:  %.2f s (%.3f s/rep)\n", t_jv, t_jv / (2 * n_per_batch))
 
     println("\n▶ Computing 3-way batch comparisons...")
     globals = tracked_globals(model)
@@ -1207,12 +1255,12 @@ function compare_model_calibrated(model::AbstractBenchmarkModel;
         # For correlations: cross should be ≥ min(within) * tolerance
         # For MMD p-value: cross should not be much lower than within
         tol = 1.5   # allow 50% slack over the within-impl baseline
-        null_mae  = max(jl_jl.nmae, jv_jv.nmae)
-        null_ks   = max(jl_jl.ks, jv_jv.ks)
+        null_mae = max(jl_jl.nmae, jv_jv.nmae)
+        null_ks = max(jl_jl.ks, jv_jv.ks)
         null_mmd_p = min(jl_jl.mmd_p, jv_jv.mmd_p)
 
         mae_ok = isnan(null_mae) || jl_jv.nmae <= null_mae * tol + 0.01
-        ks_ok  = isnan(null_ks)  || jl_jv.ks   <= null_ks  * tol + 0.02
+        ks_ok = isnan(null_ks)  || jl_jv.ks <= null_ks * tol + 0.02
         # MMD: cross p-value shouldn't be dramatically lower than within
         mmd_ok = isnan(jl_jv.mmd_p) || jl_jv.mmd_p >= null_mmd_p * 0.5 - 0.05
 
@@ -1220,14 +1268,16 @@ function compare_model_calibrated(model::AbstractBenchmarkModel;
         push!(variables, VariableCalibrated(g, jl_jl, jv_jv, jl_jv, ok))
     end
 
-    CalibratedReport(model_name(model), n_per_batch, nticks, variables, t_jl, t_jv)
+    return CalibratedReport(model_name(model), n_per_batch, nticks, variables, t_jl, t_jv)
 end
 
 function print_calibrated_report(r::CalibratedReport)
     println()
     println("┌──────────────────────────────────────────────────────────────────────────────────────────────────┐")
-    @printf("│  %s — Calibrated 4-batch comparison (%d per batch × %d ticks)\n",
-            r.model_name, r.n_per_batch, r.n_ticks)
+    @printf(
+        "│  %s — Calibrated 4-batch comparison (%d per batch × %d ticks)\n",
+        r.model_name, r.n_per_batch, r.n_ticks
+    )
     @printf("│  Julia: %.1fs  │  Java: %.1fs\n", r.julia_time_s, r.java_time_s)
     println("├──────────────────────────────────────────────────────────────────────────────────────────────────┤")
     println("│                       │        Julia A↔B (null)  │        Java A↔B (null)   │   Julia↔Java (test)│")
@@ -1235,7 +1285,7 @@ function print_calibrated_report(r::CalibratedReport)
     println("├──────────────────────────────────────────────────────────────────────────────────────────────────┤")
     for v in r.variables
         jj = v.jl_vs_jl; vv = v.jv_vs_jv; jv = v.jl_vs_jv
-        n = v.name[1:min(16,end)]
+        n = v.name[1:min(16, end)]
         @printf("│  %-16s NMAE │   %8.5f                │   %8.5f                │   %8.5f     │\n", n, jj.nmae, vv.nmae, jv.nmae)
         @printf("│  %-16s r(μ) │   %8.5f                │   %8.5f                │   %8.5f     │\n", "", jj.corr_mean, vv.corr_mean, jv.corr_mean)
         @printf("│  %-16s KS   │   %8.4f                │   %8.4f                │   %8.4f     │\n", "", jj.ks, vv.ks, jv.ks)
@@ -1249,7 +1299,7 @@ function print_calibrated_report(r::CalibratedReport)
     println("└──────────────────────────────────────────────────────────────────────────────────────────────────┘")
 
     all_ok = all(v -> v.pass, r.variables)
-    if all_ok
+    return if all_ok
         println("\n  ✅ PASS — Cross-implementation differences within null baseline for all variables")
     else
         bad = [v.name for v in r.variables if !v.pass]
@@ -1261,17 +1311,21 @@ function save_calibrated_csv(r::CalibratedReport, path::String)
     open(path, "w") do io
         println(io, "variable,comparison,mae,nmae,corr_mean,ks,ecdf_r,mmd_stat,mmd_p,pass")
         for v in r.variables
-            for (label, m) in [("julia_vs_julia", v.jl_vs_jl),
-                               ("java_vs_java",   v.jv_vs_jv),
-                               ("julia_vs_java",  v.jl_vs_jv)]
-                @printf(io, "%s,%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s\n",
-                        v.name, label, m.mae, m.nmae, m.corr_mean,
-                        m.ks, m.ecdf_r, m.mmd_stat, m.mmd_p,
-                        label == "julia_vs_java" ? string(v.pass) : "")
+            for (label, m) in [
+                    ("julia_vs_julia", v.jl_vs_jl),
+                    ("java_vs_java", v.jv_vs_jv),
+                    ("julia_vs_java", v.jl_vs_jv),
+                ]
+                @printf(
+                    io, "%s,%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s\n",
+                    v.name, label, m.mae, m.nmae, m.corr_mean,
+                    m.ks, m.ecdf_r, m.mmd_stat, m.mmd_p,
+                    label == "julia_vs_java" ? string(v.pass) : ""
+                )
             end
         end
     end
-    println("  📁 Saved: $path")
+    return println("  📁 Saved: $path")
 end
 
 # ── Built-in benchmark models ─────────────────────────────────────────

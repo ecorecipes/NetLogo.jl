@@ -28,71 +28,77 @@ using .NetLogoCompare
 
 # ─── Model registry (same as run_comparison.jl) ─────────────────────
 const MODELS = Dict(
-    "sir"           => SIRModel(),
-    "wolfsheep"     => WolfSheepModel(),
-    "fire"          => FireModel(),
-    "ants"          => AntsModel(),
-    "schelling"     => SchellingModel(),
-    "ising"         => IsingModel(),
-    "party"         => PartyModel(),
-    "decay"         => DecayModel(),
-    "climate"       => ClimateModel(),
-    "diffusion"     => DiffusionModel(),
-    "virus"         => VirusModel(),
-    "wealth"        => WealthDistModel(),
-    "teamassembly"  => TeamAssemblyModel(),
-    "tumor"         => TumorModel(),
-    "segregation"   => SegregationModel(),
-    "elfarol"       => ElFarolModel(),
-    "birthrates"    => BirthRatesModel(),
-    "marriage"      => MarriageModel(),
-    "mailmen"       => MailmenModel(),
-    "paretolearn"   => ParetoLearnModel(),
-    "coin"          => CoinModel(),
-    "antsystem"     => AntSystemModel(),
-    "contactprocess"=> ContactProcessModel(),
-    "grassbrushtrees"=> GrassBrushTreesModel(),
-    "ipd"           => IPDModel(),
-    "voter"         => VoterModel(),
-    "firepercolation"=> FirePercolationModel(),
+    "sir" => SIRModel(),
+    "wolfsheep" => WolfSheepModel(),
+    "fire" => FireModel(),
+    "ants" => AntsModel(),
+    "schelling" => SchellingModel(),
+    "ising" => IsingModel(),
+    "party" => PartyModel(),
+    "decay" => DecayModel(),
+    "climate" => ClimateModel(),
+    "diffusion" => DiffusionModel(),
+    "virus" => VirusModel(),
+    "wealth" => WealthDistModel(),
+    "teamassembly" => TeamAssemblyModel(),
+    "tumor" => TumorModel(),
+    "segregation" => SegregationModel(),
+    "elfarol" => ElFarolModel(),
+    "birthrates" => BirthRatesModel(),
+    "marriage" => MarriageModel(),
+    "mailmen" => MailmenModel(),
+    "paretolearn" => ParetoLearnModel(),
+    "coin" => CoinModel(),
+    "antsystem" => AntSystemModel(),
+    "contactprocess" => ContactProcessModel(),
+    "grassbrushtrees" => GrassBrushTreesModel(),
+    "ipd" => IPDModel(),
+    "voter" => VoterModel(),
+    "firepercolation" => FirePercolationModel(),
     # modsoc models
-    "particles"      => ParticlesModel(),
-    "modsocseg"      => ModsocSegregationModel(),
-    "contagionsi"    => ContagionSIModel(),
-    "contagionsir"   => ContagionSIRModel(),
-    "opinionbc"      => OpinionBCModel(),
-    "pdsimple"       => PDSimpleModel(),
-    "coordination"   => CoordinationModel(),
-    "bayesian"       => BayesianModel(),
-    "coord2groups"   => Coordination2GroupsModel(),
+    "particles" => ParticlesModel(),
+    "modsocseg" => ModsocSegregationModel(),
+    "contagionsi" => ContagionSIModel(),
+    "contagionsir" => ContagionSIRModel(),
+    "opinionbc" => OpinionBCModel(),
+    "pdsimple" => PDSimpleModel(),
+    "coordination" => CoordinationModel(),
+    "bayesian" => BayesianModel(),
+    "coord2groups" => Coordination2GroupsModel(),
     # ClassModels
-    "beinggreen"     => BeingGreenModel(),
-    "langborders"    => LanguageBordersModel(),
-    "tourism"        => TourismModel(),
-    "civgrowth"      => CivilizationGrowthModel(),
-    "unitcohesion"   => UnitCohesionModel(),
-    "dating"         => DatingModel(),
+    "beinggreen" => BeingGreenModel(),
+    "langborders" => LanguageBordersModel(),
+    "tourism" => TourismModel(),
+    "civgrowth" => CivilizationGrowthModel(),
+    "unitcohesion" => UnitCohesionModel(),
+    "dating" => DatingModel(),
     # Modeling Commons eval candidates
-    "mousetraps"     => MousetrapsModel(),
-    "firebenchmark"  => FireBenchmarkModel(),
-    "lassavirus"     => LassaVirusModel(),
+    "mousetraps" => MousetrapsModel(),
+    "firebenchmark" => FireBenchmarkModel(),
+    "lassavirus" => LassaVirusModel(),
     "axelrodcultural" => AxelrodCulturalModel(),
-    "ethnocentrism"  => EthnocentrismModel(),
-    "daisyworld"     => DaisyworldModel(),
-    "dla"            => DLAModel(),
+    "ethnocentrism" => EthnocentrismModel(),
+    "daisyworld" => DaisyworldModel(),
+    "dla" => DLAModel(),
 )
 
 # Models too slow for full benchmarking — skip unless explicitly named
-const SLOW_MODELS = Set(["elfarol", "birthrates", "antsystem", "coin",
-                         "contactprocess", "grassbrushtrees", "ipd", "voter",
-                         "firepercolation", "mousetraps", "firebenchmark",
-                         "lassavirus", "axelrodcultural"])
+const SLOW_MODELS = Set(
+    [
+        "elfarol", "birthrates", "antsystem", "coin",
+        "contactprocess", "grassbrushtrees", "ipd", "voter",
+        "firepercolation", "mousetraps", "firebenchmark",
+        "lassavirus", "axelrodcultural",
+    ]
+)
 
 # Representative fast models for benchmarking
-const BENCH_MODELS = ["sir", "schelling", "ants", "fire", "wolfsheep",
-                      "ising", "party", "decay", "climate", "virus",
-                      "wealth", "teamassembly", "tumor", "segregation",
-                      "diffusion", "mailmen", "paretolearn", "marriage"]
+const BENCH_MODELS = [
+    "sir", "schelling", "ants", "fire", "wolfsheep",
+    "ising", "party", "decay", "climate", "virus",
+    "wealth", "teamassembly", "tumor", "segregation",
+    "diffusion", "mailmen", "paretolearn", "marriage",
+]
 
 # ─── Julia benchmark ────────────────────────────────────────────────
 
@@ -100,7 +106,7 @@ function benchmark_julia_single(model::AbstractBenchmarkModel, seed::Int)
     NetLogo = Base.require(Main, :NetLogo)
     compile_fn = getfield(NetLogo, :compile_model)
     runtime_fn = getfield(NetLogo, :create_runtime)
-    call_fn    = getfield(NetLogo, Symbol("call!"))
+    call_fn = getfield(NetLogo, Symbol("call!"))
 
     code = netlogo_code(model)
     min_px, max_px, min_py, max_py = world_dims(model)
@@ -108,18 +114,22 @@ function benchmark_julia_single(model::AbstractBenchmarkModel, seed::Int)
     compiled = Base.invokelatest(compile_fn, code)
 
     # Warmup (compile paths)
-    rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                    min_pxcor=min_px, max_pxcor=max_px,
-                    min_pycor=min_py, max_pycor=max_py,
-                    topology=topology_mode)
+    rt = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt, "setup")
     Base.invokelatest(call_fn, rt, "go")
 
     # Timed run
-    rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                    min_pxcor=min_px, max_pxcor=max_px,
-                    min_pycor=min_py, max_pycor=max_py,
-                    topology=topology_mode)
+    rt = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
 
     # Measure setup
     t_setup = @elapsed Base.invokelatest(call_fn, rt, "setup")
@@ -132,10 +142,12 @@ function benchmark_julia_single(model::AbstractBenchmarkModel, seed::Int)
     end
 
     # Timed full run (separate measurement)
-    rt2 = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                     min_pxcor=min_px, max_pxcor=max_px,
-                     min_pycor=min_py, max_pycor=max_py,
-                     topology=topology_mode)
+    rt2 = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt2, "setup")
     t_go = @elapsed begin
         for _ in 1:n_ticks(model)
@@ -143,8 +155,10 @@ function benchmark_julia_single(model::AbstractBenchmarkModel, seed::Int)
         end
     end
 
-    return (setup_time=t_setup, go_time=t_go, total_time=t_setup+t_go,
-            alloc_bytes=alloc_bytes, n_ticks=n_ticks(model))
+    return (
+        setup_time = t_setup, go_time = t_go, total_time = t_setup + t_go,
+        alloc_bytes = alloc_bytes, n_ticks = n_ticks(model),
+    )
 end
 
 function benchmark_julia(model::AbstractBenchmarkModel, seeds::Vector{Int})
@@ -170,17 +184,19 @@ function benchmark_java_single(model::AbstractBenchmarkModel, seed::Int)
     table_path = joinpath(tmpdir, "output.csv")
 
     # Replace seed placeholder with single seed
-    src = replace(source, "      __SEEDS_PLACEHOLDER__" =>
-                  "      <value value=\"$seed\"/>")
+    src = replace(
+        source, "      __SEEDS_PLACEHOLDER__" =>
+            "      <value value=\"$seed\"/>"
+    )
     write(nlogo_path, src)
 
     cmd = `bash $headless --model $nlogo_path --experiment benchmark --table $table_path --threads 1`
     t = @elapsed begin
-        run(pipeline(cmd, stderr=devnull))
+        run(pipeline(cmd, stderr = devnull))
     end
 
-    rm(tmpdir; recursive=true, force=true)
-    return (total_time=t, n_ticks=ticks_n)
+    rm(tmpdir; recursive = true, force = true)
+    return (total_time = t, n_ticks = ticks_n)
 end
 
 function benchmark_java(model::AbstractBenchmarkModel, seeds::Vector{Int})
@@ -204,9 +220,9 @@ end
 
 function format_time(seconds::Float64)
     if seconds < 0.001
-        return @sprintf("%.1f μs", seconds * 1e6)
+        return @sprintf("%.1f μs", seconds * 1.0e6)
     elseif seconds < 1.0
-        return @sprintf("%.1f ms", seconds * 1e3)
+        return @sprintf("%.1f ms", seconds * 1.0e3)
     else
         return @sprintf("%.2f s", seconds)
     end
@@ -214,18 +230,20 @@ end
 
 # ─── Team Assembly connected-component vignette ───────────────────────
 
-function teamassembly_runtime(compiled, runtime_fn, call_fn, topology_mode; seed::Int=1, ticks::Int=50)
+function teamassembly_runtime(compiled, runtime_fn, call_fn, topology_mode; seed::Int = 1, ticks::Int = 50)
     model = TeamAssemblyModel()
     min_px, max_px, min_py, max_py = world_dims(model)
-    rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                    min_pxcor=min_px, max_pxcor=max_px,
-                    min_pycor=min_py, max_pycor=max_py,
-                    topology=topology_mode)
+    rt = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt, "setup")
     for _ in 1:ticks
         Base.invokelatest(call_fn, rt, "go")
     end
-    rt
+    return rt
 end
 
 function live_team_turtles(world)
@@ -234,7 +252,7 @@ function live_team_turtles(world)
     for turtle in world.turtles
         turtle.alive && push!(turtles, turtle)
     end
-    turtles
+    return turtles
 end
 
 function team_component_sizes_bespoke(world)
@@ -271,7 +289,7 @@ function team_component_sizes_bespoke(world)
         push!(sizes, size)
     end
 
-    sort!(sizes)
+    return sort!(sizes)
 end
 
 function team_component_sizes_graphs(world)
@@ -287,23 +305,23 @@ function team_component_sizes_graphs(world)
         (src == 0 || dst == 0 || src == dst) && continue
         Graphs.add_edge!(g, src, dst)
     end
-    sort!([length(component) for component in Graphs.connected_components(g)])
+    return sort!([length(component) for component in Graphs.connected_components(g)])
 end
 
 function team_component_sizes_interpreter!(rt, call_fn)
     Base.invokelatest(call_fn, rt, "find-all-components")
     raw_sizes = rt.world.observer.globals["COMPONENTS"]
-    sort!(Int[round(Int, Float64(size)) for size in raw_sizes])
+    return sort!(Int[round(Int, Float64(size)) for size in raw_sizes])
 end
 
-function component_vignette(; ticks::Int=50, reps::Int=20, seed::Int=1)
+function component_vignette(; ticks::Int = 50, reps::Int = 20, seed::Int = 1)
     NetLogo = Base.require(Main, :NetLogo)
     compile_fn = getfield(NetLogo, :compile_model)
     runtime_fn = getfield(NetLogo, :create_runtime)
     call_fn = getfield(NetLogo, Symbol("call!"))
     topology_mode = NetLogoCompare.runtime_topology_mode(NetLogo, TeamAssemblyModel())
     compiled = Base.invokelatest(compile_fn, netlogo_code(TeamAssemblyModel()))
-    rt = teamassembly_runtime(compiled, runtime_fn, call_fn, topology_mode; seed=seed, ticks=ticks)
+    rt = teamassembly_runtime(compiled, runtime_fn, call_fn, topology_mode; seed = seed, ticks = ticks)
 
     interpreter_sizes = team_component_sizes_interpreter!(rt, call_fn)
     bespoke_sizes = team_component_sizes_bespoke(rt.world)
@@ -333,16 +351,16 @@ function component_vignette(; ticks::Int=50, reps::Int=20, seed::Int=1)
     println("─"^44)
     @printf("%-18s %12s %12s\n", "Interpreter", format_time(interp_t), format_time(interp_t / reps))
     @printf("%-18s %12s %12s\n", "Bespoke BFS", format_time(bespoke_t), format_time(bespoke_t / reps))
-    @printf("%-18s %12s %12s\n", "Graphs.jl", format_time(graphs_t), format_time(graphs_t / reps))
+    return @printf("%-18s %12s %12s\n", "Graphs.jl", format_time(graphs_t), format_time(graphs_t / reps))
 end
 
 # ─── Profile mode ───────────────────────────────────────────────────
 
-function profile_model(model::AbstractBenchmarkModel; seed::Int=1)
+function profile_model(model::AbstractBenchmarkModel; seed::Int = 1)
     NetLogo = Base.require(Main, :NetLogo)
     compile_fn = getfield(NetLogo, :compile_model)
     runtime_fn = getfield(NetLogo, :create_runtime)
-    call_fn    = getfield(NetLogo, Symbol("call!"))
+    call_fn = getfield(NetLogo, Symbol("call!"))
 
     code = netlogo_code(model)
     min_px, max_px, min_py, max_py = world_dims(model)
@@ -350,20 +368,24 @@ function profile_model(model::AbstractBenchmarkModel; seed::Int=1)
     compiled = Base.invokelatest(compile_fn, code)
 
     # Warmup
-    rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                    min_pxcor=min_px, max_pxcor=max_px,
-                    min_pycor=min_py, max_pycor=max_py,
-                    topology=topology_mode)
+    rt = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt, "setup")
     for _ in 1:min(5, n_ticks(model))
         Base.invokelatest(call_fn, rt, "go")
     end
 
     # Profile run
-    rt = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                    min_pxcor=min_px, max_pxcor=max_px,
-                    min_pycor=min_py, max_pycor=max_py,
-                    topology=topology_mode)
+    rt = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt, "setup")
 
     Profile.clear()
@@ -376,21 +398,25 @@ function profile_model(model::AbstractBenchmarkModel; seed::Int=1)
     println("\n" * "="^60)
     println("  Profile: $(model_name(model)) ($(min(20, n_ticks(model))) ticks)")
     println("="^60)
-    Profile.print(noisefloor=2.0, maxdepth=25, mincount=5)
+    Profile.print(noisefloor = 2.0, maxdepth = 25, mincount = 5)
 
     # Allocation profile
     println("\n" * "="^60)
     println("  Allocation breakdown (1 tick)")
     println("="^60)
-    rt2 = Base.invokelatest(runtime_fn, compiled; seed=seed,
-                     min_pxcor=min_px, max_pxcor=max_px,
-                     min_pycor=min_py, max_pycor=max_py,
-                     topology=topology_mode)
+    rt2 = Base.invokelatest(
+        runtime_fn, compiled; seed = seed,
+        min_pxcor = min_px, max_pxcor = max_px,
+        min_pycor = min_py, max_pycor = max_py,
+        topology = topology_mode
+    )
     Base.invokelatest(call_fn, rt2, "setup")
     alloc_1 = @allocated Base.invokelatest(call_fn, rt2, "go")
     @printf("  Single tick: %s\n", format_bytes(alloc_1))
-    @printf("  Per tick avg over %d ticks: %s\n", n_ticks(model),
-            format_bytes(alloc_1))
+    return @printf(
+        "  Per tick avg over %d ticks: %s\n", n_ticks(model),
+        format_bytes(alloc_1)
+    )
 end
 
 # ─── Main benchmark runner ──────────────────────────────────────────
@@ -400,13 +426,17 @@ function run_benchmarks(model_names::Vector{String}, n_seeds::Int)
 
     println("╔══════════════════════════════════════════════════════════════════════════════════╗")
     println("║  NetLogo.jl Benchmark Suite                                                     ║")
-    @printf("║  Models: %d  │  Seeds: %d  │  Warmup: 1 seed                                    ║\n",
-            length(model_names), n_seeds)
+    @printf(
+        "║  Models: %d  │  Seeds: %d  │  Warmup: 1 seed                                    ║\n",
+        length(model_names), n_seeds
+    )
     println("╚══════════════════════════════════════════════════════════════════════════════════╝\n")
 
     # Header
-    @printf("%-22s %6s %10s %10s %12s %10s %8s\n",
-            "Model", "Ticks", "Julia (s)", "Java (s)", "Ratio", "Alloc", "μs/tick")
+    @printf(
+        "%-22s %6s %10s %10s %12s %10s %8s\n",
+        "Model", "Ticks", "Julia (s)", "Java (s)", "Ratio", "Alloc", "μs/tick"
+    )
     println("─"^82)
 
     results = []
@@ -435,28 +465,32 @@ function run_benchmarks(model_names::Vector{String}, n_seeds::Int)
             median([r.total_time for r in jv_results]) : NaN
 
         ratio = jv_median_time > 0 ? jl_median_time / jv_median_time : NaN
-        us_per_tick = jl_median_go / nticks * 1e6
+        us_per_tick = jl_median_go / nticks * 1.0e6
 
-        @printf("\r%-22s %6d %10s %10s %11.1fx %10s %8.0f\n",
-                model_name(model), nticks,
-                format_time(jl_median_time),
-                isnan(jv_median_time) ? "N/A" : format_time(jv_median_time),
-                ratio,
-                format_bytes(round(Int, jl_median_alloc)),
-                us_per_tick)
+        @printf(
+            "\r%-22s %6d %10s %10s %11.1fx %10s %8.0f\n",
+            model_name(model), nticks,
+            format_time(jl_median_time),
+            isnan(jv_median_time) ? "N/A" : format_time(jv_median_time),
+            ratio,
+            format_bytes(round(Int, jl_median_alloc)),
+            us_per_tick
+        )
 
-        push!(results, (
-            name=model_name(model),
-            ticks=nticks,
-            jl_time=jl_median_time,
-            jl_go_time=jl_median_go,
-            jv_time=jv_median_time,
-            ratio=ratio,
-            alloc_bytes=round(Int, jl_median_alloc),
-            us_per_tick=us_per_tick,
-            jl_results=jl_results,
-            jv_results=jv_results
-        ))
+        push!(
+            results, (
+                name = model_name(model),
+                ticks = nticks,
+                jl_time = jl_median_time,
+                jl_go_time = jl_median_go,
+                jv_time = jv_median_time,
+                ratio = ratio,
+                alloc_bytes = round(Int, jl_median_alloc),
+                us_per_tick = us_per_tick,
+                jl_results = jl_results,
+                jv_results = jv_results,
+            )
+        )
     end
 
     println("─"^82)
@@ -469,10 +503,14 @@ function run_benchmarks(model_names::Vector{String}, n_seeds::Int)
         @printf("\nSummary (%d models):\n", length(valid))
         @printf("  Median speed ratio (Julia/Java): %.1fx\n", median(ratios))
         @printf("  Mean speed ratio:                %.1fx\n", mean(ratios))
-        @printf("  Min ratio:  %.1fx (%s)\n", minimum(ratios),
-                valid[argmin(ratios)].name)
-        @printf("  Max ratio:  %.1fx (%s)\n", maximum(ratios),
-                valid[argmax(ratios)].name)
+        @printf(
+            "  Min ratio:  %.1fx (%s)\n", minimum(ratios),
+            valid[argmin(ratios)].name
+        )
+        @printf(
+            "  Max ratio:  %.1fx (%s)\n", maximum(ratios),
+            valid[argmax(ratios)].name
+        )
         @printf("  Total allocations:               %s\n", format_bytes(total_alloc))
     end
 
@@ -482,11 +520,13 @@ function run_benchmarks(model_names::Vector{String}, n_seeds::Int)
     open(csv_path, "w") do io
         println(io, "model,ticks,julia_time_s,julia_go_time_s,java_time_s,ratio,alloc_bytes,us_per_tick")
         for r in results
-            @printf(io, "%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.1f\n",
-                    r.name, r.ticks, r.jl_time, r.jl_go_time,
-                    isnan(r.jv_time) ? 0.0 : r.jv_time,
-                    isnan(r.ratio) ? 0.0 : r.ratio,
-                    r.alloc_bytes, r.us_per_tick)
+            @printf(
+                io, "%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.1f\n",
+                r.name, r.ticks, r.jl_time, r.jl_go_time,
+                isnan(r.jv_time) ? 0.0 : r.jv_time,
+                isnan(r.ratio) ? 0.0 : r.ratio,
+                r.alloc_bytes, r.us_per_tick
+            )
         end
     end
     @printf("\n📁 Saved: %s\n", csv_path)
@@ -508,7 +548,7 @@ function main()
         ticks = length(args) >= 2 ? parse(Int, args[2]) : 50
         reps = length(args) >= 3 ? parse(Int, args[3]) : 20
         seed = length(args) >= 4 ? parse(Int, args[4]) : 1
-        component_vignette(; ticks=ticks, reps=reps, seed=seed)
+        component_vignette(; ticks = ticks, reps = reps, seed = seed)
         return
     end
 
@@ -525,7 +565,7 @@ function main()
         error("Unknown model: $model_arg. Use 'all', 'fast', or a model name.")
     end
 
-    run_benchmarks(model_names, n_seeds)
+    return run_benchmarks(model_names, n_seeds)
 end
 
 main()

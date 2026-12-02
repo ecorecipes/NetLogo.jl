@@ -6,10 +6,10 @@ using NetLogo
 
 # ╔═╡ 55f4dbe7-02af-476d-9c20-a1f490cf38d5
 begin
-  if !isdefined(Main, :NetLogoVignetteSupport)
-    include(joinpath(@__DIR__, "..", "_support.jl"))
-  end
-  using .NetLogoVignetteSupport
+    if !isdefined(Main, :NetLogoVignetteSupport)
+        include(joinpath(@__DIR__, "..", "_support.jl"))
+    end
+    using .NetLogoVignetteSupport
 end
 
 # ╔═╡ 8853fa0b-4f2a-48d4-9d9e-b5e1e5924dda
@@ -30,14 +30,14 @@ minimal_sis_seed = 1
 
 # ╔═╡ 5e793407-fd26-4942-9e48-3fb75f835986
 begin
-  if !isdefined(Main, :MINIMAL_SIS_VIGNETTE_BUNDLE)
-    const MINIMAL_SIS_VIGNETTE_BUNDLE = Ref{Any}(nothing)
-  end
-  previous = Main.MINIMAL_SIS_VIGNETTE_BUNDLE[]
-  previous === nothing || NetLogoVignetteSupport.close_bundle!(previous)
-  bundle = NetLogoVignetteSupport.benchmark_backend(Symbol("minimal_sis"); seed=minimal_sis_seed, width=1280, height=980)
-  Main.MINIMAL_SIS_VIGNETTE_BUNDLE[] = bundle
-  bundle
+    if !isdefined(Main, :MINIMAL_SIS_VIGNETTE_BUNDLE)
+        const MINIMAL_SIS_VIGNETTE_BUNDLE = Ref{Any}(nothing)
+    end
+    previous = Main.MINIMAL_SIS_VIGNETTE_BUNDLE[]
+    previous === nothing || NetLogoVignetteSupport.close_bundle!(previous)
+    bundle = NetLogoVignetteSupport.benchmark_backend(Symbol("minimal_sis"); seed = minimal_sis_seed, width = 1280, height = 980)
+    Main.MINIMAL_SIS_VIGNETTE_BUNDLE[] = bundle
+    bundle
 end
 
 # ╔═╡ 4d274d98-b66e-4d37-899b-40fe4ec90f69

@@ -12,7 +12,7 @@ n_ticks(::PrefAttachHomophilyModel) = 150
 tracked_globals(::PrefAttachHomophilyModel) = ["number-homophily", "count links"]
 
 function world_dims(::PrefAttachHomophilyModel)
-    return (min_pxcor=-25, max_pxcor=25, min_pycor=-25, max_pycor=25)
+    return (min_pxcor = -25, max_pxcor = 25, min_pycor = -25, max_pycor = 25)
 end
 
 function setup_commands(::PrefAttachHomophilyModel)

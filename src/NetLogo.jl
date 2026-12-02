@@ -235,81 +235,83 @@ Compile NetLogo source embedded in a Julia string literal.
 """ var"@netlogo_str"
 
 export AgentKind,
-  AgentSet,
-  BlockNode,
-  BoxTopology,
-  CompiledModel,
-  Context,
-  Diagnostic,
-  GUISession,
-  HorizontalCylinder,
-  Link,
-  LogoRuntimeError,
-  ModelSpec,
-  NotebookGUI,
-  Observer,
-  Patch,
-  ProcedureSpec,
-  RuntimeState,
-  SourceSpan,
-  Token,
-  TokenKind,
-  TopologyMode,
-  Torus,
-  Turtle,
-  VerticalCylinder,
-  WebGUIBackend,
-  call!,
-  compile_model,
-  create_runtime,
-  gui_session,
-  gui_state,
-  load_model,
-  load_turtle_shapes!,
-  notebook_gui,
-  parse_model,
-  parse_turtle_shapes_text,
-  pluto_gui,
-  press_gui_button!,
-  register_primitive!,
-  run_commands!,
-  runresult,
-  set_gui_widget!,
-  start_web_gui,
-  stop_web_gui!,
-  tokenize,
-  web_gui_url,
-  @netlogo_str
+    AgentSet,
+    BlockNode,
+    BoxTopology,
+    CompiledModel,
+    Context,
+    Diagnostic,
+    GUISession,
+    HorizontalCylinder,
+    Link,
+    LogoRuntimeError,
+    ModelSpec,
+    NotebookGUI,
+    Observer,
+    Patch,
+    ProcedureSpec,
+    RuntimeState,
+    SourceSpan,
+    Token,
+    TokenKind,
+    TopologyMode,
+    Torus,
+    Turtle,
+    VerticalCylinder,
+    WebGUIBackend,
+    call!,
+    compile_model,
+    create_runtime,
+    gui_session,
+    gui_state,
+    load_model,
+    load_turtle_shapes!,
+    notebook_gui,
+    parse_model,
+    parse_turtle_shapes_text,
+    pluto_gui,
+    press_gui_button!,
+    register_primitive!,
+    run_commands!,
+    runresult,
+    set_gui_widget!,
+    start_web_gui,
+    stop_web_gui!,
+    tokenize,
+    web_gui_url,
+    @netlogo_str
 
-compile_model(model::ModelSpec; source_path::Union{Nothing, AbstractString}=nothing) = model
+compile_model(model::ModelSpec; source_path::Union{Nothing, AbstractString} = nothing) = model
 function compile_model(
-  source::AbstractString;
-  source_path::Union{Nothing, AbstractString}=nothing,
-  extension_host::Module=Main)
-  compile_model(parse_model(source; source_path=source_path, extension_host=extension_host))
+        source::AbstractString;
+        source_path::Union{Nothing, AbstractString} = nothing,
+        extension_host::Module = Main
+    )
+    return compile_model(parse_model(source; source_path = source_path, extension_host = extension_host))
 end
 
-function load_model(path::AbstractString; extension_host::Module=Main)
-  resolved = resolve_file_path(path)
-  isfile(resolved) || throw(LogoRuntimeError("The file $(resolved) cannot be found"))
-  compile_model(read(resolved, String); source_path=resolved, extension_host=extension_host)
+function load_model(path::AbstractString; extension_host::Module = Main)
+    resolved = resolve_file_path(path)
+    isfile(resolved) || throw(LogoRuntimeError("The file $(resolved) cannot be found"))
+    return compile_model(read(resolved, String); source_path = resolved, extension_host = extension_host)
 end
 
 function parse_model(
-  source::AbstractString;
-  source_path::Union{Nothing, AbstractString}=nothing,
-  extension_host::Module=Main)
-  parse_model(String(source), build_default_registry(); source_path=source_path, extension_host=extension_host)
+        source::AbstractString;
+        source_path::Union{Nothing, AbstractString} = nothing,
+        extension_host::Module = Main
+    )
+    return parse_model(String(source), build_default_registry(); source_path = source_path, extension_host = extension_host)
 end
 
-function create_runtime(model::ModelSpec; extension_host::Module=Main, kwargs...)
-  registry = build_default_registry()
-  load_extensions!(registry, model.extensions; host_module=extension_host)
-  create_runtime(model, registry; kwargs...)
+function create_runtime(model::ModelSpec; extension_host::Module = Main, kwargs...)
+    registry = build_default_registry()
+    load_extensions!(registry, model.extensions; host_module = extension_host)
+    return create_runtime(model, registry; kwargs...)
 end
 
 function call!(runtime::RuntimeState, procedure_name::AbstractString, args...)
-  call!(runtime, procedure_name, Any[args...])
+    return call!(runtime, procedure_name, Any[args...])
 end
 
 """
@@ -318,8 +320,8 @@ end
 Evaluate a NetLogo reporter expression string and return the result.
 """
 function runresult(runtime::RuntimeState, source::AbstractString)
-  ctx = Context(runtime, runtime.world.observer, EMPTY_SCOPE_STACK, nothing, false, 1, EMPTY_EVERY_STATE)
-  runresult_string(ctx, source)
+    ctx = Context(runtime, runtime.world.observer, EMPTY_SCOPE_STACK, nothing, false, 1, EMPTY_EVERY_STATE)
+    return runresult_string(ctx, source)
 end
 
 """
@@ -329,13 +331,13 @@ Compile and execute an arbitrary NetLogo command string (one or more statements)
 in the observer context. This is the command analogue of `runresult`.
 """
 function run_commands!(runtime::RuntimeState, source::AbstractString)
-  ctx = Context(runtime, runtime.world.observer, EMPTY_SCOPE_STACK, nothing, false, 1, EMPTY_EVERY_STATE)
-  run_string!(ctx, source)
-  nothing
+    ctx = Context(runtime, runtime.world.observer, EMPTY_SCOPE_STACK, nothing, false, 1, EMPTY_EVERY_STATE)
+    run_string!(ctx, source)
+    return nothing
 end
 
 macro netlogo_str(source)
-  :(NetLogo.compile_model($source))
+    return :(NetLogo.compile_model($source))
 end
 
 end

@@ -10,29 +10,29 @@ tracked_globals(::BoilingModel) = ["avg-heat"]
 world_dims(::BoilingModel) = (-40, 40, -40, 40)
 
 function netlogo_code(::BoilingModel)
-"""
-globals [randomSeed avg-heat]
+    return """
+    globals [randomSeed avg-heat]
 
-patches-own [heat]
+    patches-own [heat]
 
-to setup
-  clear-all
-  ask patches [
-    set heat random 212
-    set pcolor scale-color red heat 0 212
-  ]
-  set avg-heat mean [heat] of patches
-  reset-ticks
-end
+    to setup
+      clear-all
+      ask patches [
+        set heat random 212
+        set pcolor scale-color red heat 0 212
+      ]
+      set avg-heat mean [heat] of patches
+      reset-ticks
+    end
 
-to go
-  diffuse heat 1
-  ask patches [
-    set heat (heat + 5) mod 212
-    set pcolor scale-color red heat 0 212
-  ]
-  set avg-heat mean [heat] of patches
-  tick
-end
-"""
+    to go
+      diffuse heat 1
+      ask patches [
+        set heat (heat + 5) mod 212
+        set pcolor scale-color red heat 0 212
+      ]
+      set avg-heat mean [heat] of patches
+      tick
+    end
+    """
 end
