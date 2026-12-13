@@ -1764,6 +1764,7 @@ function diffuse_patches!(world::World, variable::AbstractString, amount::Real; 
     end
 
     neighbor_cache = four_way ? world.patch_neighbors4 : world.patch_neighbors8
+    denom = four_way ? 4.0 : 8.0
     amount_f = Float64(amount)
     new_values = Vector{Float64}(undef, n)
     @inbounds for i in 1:n
@@ -1778,8 +1779,9 @@ function diffuse_patches!(world::World, variable::AbstractString, amount::Real; 
                 neighbor = neighbor_any::Patch
                 neighbor_sum += old_values[patch_index(world, neighbor.pxcor, neighbor.pycor)]
             end
-            avg = neighbor_sum / neighbor_count
-            new_values[i] = old_value + amount_f * (avg - old_value)
+            # NetLogo rule: each patch distributes (amount / denom) * old_value to each
+            # existing neighbor and retains shares for any missing (non-wrapping) neighbors.
+            new_values[i] = old_value + (amount_f / denom) * (neighbor_sum - neighbor_count * old_value)
         end
     end
 

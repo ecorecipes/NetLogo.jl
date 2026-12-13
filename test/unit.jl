@@ -2735,15 +2735,27 @@ end
     )
 
     @test call!(runtime, "negative-scientific") == -1.5e-3
-    @test runresult(runtime, "round -0.5") == -1.0
-    @test runresult(runtime, "round -1.5") == -2.0
+    @test runresult(runtime, "round -0.5") == 0.0
+    @test runresult(runtime, "round -1.5") == -1.0
     @test runresult(runtime, "round 0.5") == 1.0
     @test runresult(runtime, "round 1.5") == 2.0
 
-    @test_throws LogoRuntimeError runresult(runtime, "random 0")
-    @test_throws LogoRuntimeError runresult(runtime, "random -5")
-    @test_throws LogoRuntimeError runresult(runtime, "random-float 0")
-    @test_throws LogoRuntimeError runresult(runtime, "random-float -2.0")
+    # NetLogo-002: sign-symmetric random / random-float with truncation toward zero
+    @test runresult(runtime, "random 0") == 0.0
+    @test runresult(runtime, "random 0.5") == 0.0
+    @test runresult(runtime, "random -0.5") == 0.0
+    @test runresult(runtime, "random-float 0") == 0.0
+
+    for _ in 1:200
+        rv_neg = runresult(runtime, "random -5")
+        @test rv_neg isa Float64 && isinteger(rv_neg) && -4.0 <= rv_neg <= 0.0
+        rv_frac = runresult(runtime, "random 3.5")
+        @test rv_frac isa Float64 && isinteger(rv_frac) && 0.0 <= rv_frac <= 2.0
+        rv_nfrac = runresult(runtime, "random -3.5")
+        @test rv_nfrac isa Float64 && isinteger(rv_nfrac) && -2.0 <= rv_nfrac <= 0.0
+        rf_neg = runresult(runtime, "random-float -5")
+        @test rf_neg isa Float64 && -5.0 < rf_neg <= 0.0
+    end
 
     random_value = runresult(runtime, "random 5")
     @test random_value isa Float64
@@ -2752,6 +2764,69 @@ end
     random_float_value = runresult(runtime, "random-float 2.0")
     @test random_float_value isa Float64
     @test 0.0 <= random_float_value < 2.0
+end
+
+@testset "unit: diffuse and diffuse4 conservation in non-wrapping worlds (NetLogo-001)" begin
+    # 5x5 box world: corner patch holds 8, another holds 3 -> total 11, a = 0.5
+    box_rt = create_runtime(
+        compile_model(
+            """
+            patches-own [chem]
+            to setup
+              clear-all
+              ask patches [ set chem 0 ]
+              ask patch -2 2 [ set chem 8 ]
+              ask patch 2 -2 [ set chem 3 ]
+            end
+            to step8
+              diffuse chem 0.5
+            end
+            to step4
+              diffuse4 chem 0.5
+            end
+            """
+        );
+        min_pxcor = -2, max_pxcor = 2, min_pycor = -2, max_pycor = 2,
+        topology = BoxTopology, seed = 101
+    )
+    call!(box_rt, "setup")
+    call!(box_rt, "step8")
+    @test isapprox(runresult(box_rt, "sum [chem] of patches"), 11.0; atol = 1.0e-12)
+    @test isapprox(runresult(box_rt, "[chem] of patch -2 2"), 6.5; atol = 1.0e-12)
+
+    call!(box_rt, "setup")
+    call!(box_rt, "step4")
+    @test isapprox(runresult(box_rt, "sum [chem] of patches"), 11.0; atol = 1.0e-12)
+    @test isapprox(runresult(box_rt, "[chem] of patch -2 2"), 6.0; atol = 1.0e-12)
+
+    # Cylinder world (wrap_x = true, wrap_y = false)
+    cyl_rt = create_runtime(
+        compile_model(
+            """
+            patches-own [chem]
+            to setup
+              clear-all
+              ask patches [ set chem 0 ]
+              ask patch -2 2 [ set chem 8 ]
+              ask patch 1 -2 [ set chem 3 ]
+            end
+            to step8
+              diffuse chem 0.5
+            end
+            to step4
+              diffuse4 chem 0.5
+            end
+            """
+        );
+        min_pxcor = -2, max_pxcor = 2, min_pycor = -2, max_pycor = 2,
+        topology = VerticalCylinder, seed = 102
+    )
+    call!(cyl_rt, "setup")
+    call!(cyl_rt, "step8")
+    @test isapprox(runresult(cyl_rt, "sum [chem] of patches"), 11.0; atol = 1.0e-12)
+    call!(cyl_rt, "setup")
+    call!(cyl_rt, "step4")
+    @test isapprox(runresult(cyl_rt, "sum [chem] of patches"), 11.0; atol = 1.0e-12)
 end
 
 @testset "unit: rnd weighted-n-of-list preserves draw order" begin
@@ -5383,7 +5458,7 @@ end
     @test call!(runtime, "empty-agent-flags") == Any[true, true, true, false, true, true, true, true]
 
     math_values = call!(runtime, "math-demo")
-    @test math_values[1:5] == Any[4.0, -4.0, -2.0, 2.0, -3.0]  # round(-1.5) rounds away from zero, matching NetLogo
+    @test math_values[1:5] == Any[4.0, -4.0, -1.0, 2.0, -3.0]  # round(-1.5) rounds halves toward +Inf, matching NetLogo
     @test math_values[6] ≈ 6.1
     @test math_values[7] == 1.0
     @test math_values[8] ≈ -1.0

@@ -6011,19 +6011,24 @@ end
 
 rounded_world_coord(value) = round(Int, numeric(value))
 
-netlogo_round(value) = round(numeric(value), RoundNearestTiesAway)
+netlogo_round(value) = round(numeric(value), RoundNearestTiesUp) + 0.0
 
-function netlogo_random_limit(value)
+function netlogo_random(rng::AbstractRNG, value)
     number = numeric(value)
-    limit = Int(floor(number))
-    limit > 0 || throw(LogoRuntimeError("RANDOM expected a positive number, got $(logo_string(number)) instead."))
-    return limit
+    limit = trunc(Int, number)
+    limit == 0 && return 0.0
+    if limit > 0
+        return Float64(rand(rng, 0:(limit - 1)))
+    else
+        return Float64(-rand(rng, 0:(-limit - 1))) + 0.0
+    end
 end
 
-function netlogo_random_float_limit(value)
+function netlogo_random_float(rng::AbstractRNG, value)
     number = numeric(value)
-    number > 0 || throw(LogoRuntimeError("RANDOM-FLOAT expected a positive number, got $(logo_string(number)) instead."))
-    return number
+    number == 0.0 && return 0.0
+    r = rand(rng) * number
+    return r == 0.0 ? 0.0 : r
 end
 
 function netlogo_sqrt(value)
@@ -7560,21 +7565,34 @@ function follow_patch_gradient!(
     ensure_live_agent(world, turtle)
     source_patch = current_patch(world, turtle)
     neighbors = Patch[neighbor::Patch for neighbor in patch_neighbors(world, source_patch; four_way = four_way)]
-    isempty(neighbors) && return turtle
 
+    current_raw = get_agent_variable(source_patch, world, variable)
+    best_value = current_raw isa Real ? Float64(current_raw) : nothing
     chosen = Patch[]
-    best_value = nothing
     for candidate_any in neighbors
         candidate = candidate_any::Patch
-        value = numeric(get_agent_variable(candidate, world, variable))
+        raw_val = get_agent_variable(candidate, world, variable)
+        raw_val isa Real || continue
+        value = Float64(raw_val)
         if best_value === nothing ||
                 (uphill ? value > best_value + 1.0e-12 : value < best_value - 1.0e-12)
             empty!(chosen)
             push!(chosen, candidate)
             best_value = value
-        elseif isapprox(value, best_value; atol = 1.0e-12)
+        elseif !isempty(chosen) && isapprox(value, best_value; atol = 1.0e-12)
             push!(chosen, candidate)
         end
+    end
+
+    if isempty(chosen)
+        set_turtle_pose!(
+            world,
+            turtle,
+            Float64(source_patch.pxcor),
+            Float64(source_patch.pycor),
+            turtle.heading
+        )
+        return turtle
     end
 
     target = chosen[rand(world.rng, eachindex(chosen))]
@@ -10515,14 +10533,11 @@ function build_default_registry()
     )
     register_primitive!(
         registry, "RANDOM", REPORTER, reporter_syntax(right = [NumberType], ret = NumberType),
-        function (ctx, args)
-            limit = netlogo_random_limit(args[1])
-            return Float64(rand(ctx.runtime.world.rng, 0:(limit - 1)))
-        end
+        (ctx, args) -> netlogo_random(ctx.runtime.world.rng, args[1])
     )
     register_primitive!(
         registry, "RANDOM-FLOAT", REPORTER, reporter_syntax(right = [NumberType], ret = NumberType),
-        (ctx, args) -> rand(ctx.runtime.world.rng) * netlogo_random_float_limit(args[1])
+        (ctx, args) -> netlogo_random_float(ctx.runtime.world.rng, args[1])
     )
     register_primitive!(
         registry, "RANDOM-PXCOR", REPORTER, reporter_syntax(ret = NumberType),

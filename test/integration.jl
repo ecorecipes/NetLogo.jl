@@ -2969,7 +2969,7 @@ end
     @test runtime.world.observer.globals["CORRIDOR-COUNT"] == 2.0
     @test runtime.world.observer.globals["MARKED-PATCHES"] == 3.0
     @test runtime.world.observer.globals["EMPTY-FLAGS"] == Any[true, true, true]
-    @test runtime.world.observer.globals["MATH-TRACE"] == Any[4.0, -4.0, -2.0, 2.0, -3.0, 5.0, 1.0, 6.0]  # round(-1.5) rounds away from zero, matching NetLogo
+    @test runtime.world.observer.globals["MATH-TRACE"] == Any[4.0, -4.0, -1.0, 2.0, -3.0, 5.0, 1.0, 6.0]  # round(-1.5) rounds away from zero, matching NetLogo
 
     call!(runtime, "go")
 
@@ -3327,6 +3327,34 @@ end
     @test runtime.world.observer.globals["GRADIENT-HEADINGS"] == Any[315.0, 0.0, 135.0, 180.0]
     @test runtime.world.observer.globals["UPHILL-SUMMARY"] == Any[Any[0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0], true]
     @test runtime.world.observer.globals["DOWNHILL-SUMMARY"] == Any[Any[0.0, 90.0, 180.0, 270.0], true]
+
+    # NetLogo-003: turtle on local extremum stays on current patch (centered) and ignores non-numeric neighbors
+    peak_rt = create_runtime(
+        netlogo"""
+        patches-own [elev]
+        to-report test-peak-and-trough
+          clear-all
+          ask patches [ set elev 1 ]
+          ask patch 0 0 [ set elev 10 ]
+          ask patch 1 0 [ set elev "non-numeric" ]
+          crt 1 [ setxy 0.25 -0.35 set heading 42 uphill elev ]
+          let p1 (list [pxcor] of turtle 0 [pycor] of turtle 0 [xcor] of turtle 0 [ycor] of turtle 0 [heading] of turtle 0)
+          ask turtle 0 [ setxy -0.2 0.3 uphill4 elev ]
+          let p2 (list [pxcor] of turtle 0 [pycor] of turtle 0 [xcor] of turtle 0 [ycor] of turtle 0)
+          ask patch 0 0 [ set elev -10 ]
+          ask turtle 0 [ setxy 0.3 0.2 downhill elev ]
+          let p3 (list [pxcor] of turtle 0 [pycor] of turtle 0 [xcor] of turtle 0 [ycor] of turtle 0)
+          ask turtle 0 [ setxy -0.1 -0.2 downhill4 elev ]
+          let p4 (list [pxcor] of turtle 0 [pycor] of turtle 0 [xcor] of turtle 0 [ycor] of turtle 0)
+          report (list p1 p2 p3 p4)
+        end
+        """; seed = 238
+    )
+    res = call!(peak_rt, "test-peak-and-trough")
+    @test res[1] == Any[0.0, 0.0, 0.0, 0.0, 42.0]
+    @test res[2] == Any[0.0, 0.0, 0.0, 0.0]
+    @test res[3] == Any[0.0, 0.0, 0.0, 0.0]
+    @test res[4] == Any[0.0, 0.0, 0.0, 0.0]
 end
 
 @testset "integration: tie compatibility" begin
