@@ -6,21 +6,52 @@ using Sockets
 export benchmark_backend, benchmark_model, benchmark_model_keys, close_bundle!, model_title
 
 const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
-const PROJECT_ROOT = normpath(joinpath(REPO_ROOT, ".."))
 const EVAL_MODELS_DIR = joinpath(REPO_ROOT, "eval", "models")
 const STANDARD_PEN_COLORS = Float64[55.0, 15.0, 5.0, 105.0, 45.0, 125.0, 85.0, 25.0]
-const SOURCE_SEARCH_DIRS = (
-    netlogo_dist = joinpath(PROJECT_ROOT, "NetLogo-dist", "NetLogo-6.4.0-64", "models"),
-    modelingcommons = joinpath(PROJECT_ROOT, "modelingcommons"),
-    classmodels = joinpath(PROJECT_ROOT, "ClassModels"),
-    model_zoo = joinpath(PROJECT_ROOT, "model-zoo"),
-)
-const SOURCE_PATH_ALIASES = Dict(
-    :decay => joinpath(SOURCE_SEARCH_DIRS.netlogo_dist, "Sample Models", "Chemistry & Physics", "Radioactivity", "Decay.nlogo"),
-    :fire => joinpath(SOURCE_SEARCH_DIRS.netlogo_dist, "Sample Models", "Earth Science", "Fire.nlogo"),
-    :firepercolation => joinpath(SOURCE_SEARCH_DIRS.model_zoo, "as-released", "base-models", "5.3-firePercolation.nlogo"),
-)
+
+function optional_corpus_dir(envvar::AbstractString, data_subpath::AbstractString...)
+    explicit = strip(get(ENV, envvar, ""))
+    !isempty(explicit) && return explicit
+    data_dir = strip(get(ENV, "NETLOGO_DATA_DIR", ""))
+    !isempty(data_dir) && return joinpath(data_dir, data_subpath...)
+    return ""
+end
+
+function source_search_dirs()
+    netlogo_models = strip(get(ENV, "NETLOGO_MODELS_DIR", ""))
+    if isempty(netlogo_models)
+        nl_home = strip(get(ENV, "NETLOGO_HOME", ""))
+        if !isempty(nl_home)
+            netlogo_models = joinpath(nl_home, "models")
+        else
+            data_dir = strip(get(ENV, "NETLOGO_DATA_DIR", ""))
+            if !isempty(data_dir)
+                netlogo_models = joinpath(data_dir, "NetLogo-dist", "NetLogo-6.4.0-64", "models")
+            end
+        end
+    end
+    return (
+        netlogo_dist = netlogo_models,
+        modelingcommons = optional_corpus_dir("NETLOGO_MODELINGCOMMONS_DIR", "modelingcommons"),
+        classmodels = optional_corpus_dir("NETLOGO_CLASSMODELS_DIR", "ClassModels"),
+        model_zoo = optional_corpus_dir("NETLOGO_MODEL_ZOO_DIR", "model-zoo"),
+    )
+end
+
+function source_path_aliases(dirs)
+    aliases = Dict{Symbol, String}()
+    if !isempty(dirs.netlogo_dist)
+        aliases[:decay] = joinpath(dirs.netlogo_dist, "Sample Models", "Chemistry & Physics", "Radioactivity", "Decay.nlogo")
+        aliases[:fire] = joinpath(dirs.netlogo_dist, "Sample Models", "Earth Science", "Fire.nlogo")
+    end
+    if !isempty(dirs.model_zoo)
+        aliases[:firepercolation] = joinpath(dirs.model_zoo, "as-released", "base-models", "5.3-firePercolation.nlogo")
+    end
+    return aliases
+end
+
 const SOURCE_INDEX_CACHE = Ref{Union{Nothing, NamedTuple}}(nothing)
+const SOURCE_INDEX_DIRS = Ref{Any}(nothing)
 const SOURCE_INTERFACE_CACHE = Dict{String, Union{Nothing, NamedTuple{(:widgets, :defaults), Tuple{Vector{NetLogo.InterfaceWidgetSpec}, Dict{String, Any}}}}}()
 const SIR_DEFAULTS = Dict(
     "POPULATION" => 200.0,
@@ -96,8 +127,11 @@ end
 normalize_lookup_name(name::AbstractString) = replace(lowercase(String(name)), r"[^a-z0-9]+" => "")
 
 function source_index()
+    dirs = source_search_dirs()
     cached = SOURCE_INDEX_CACHE[]
-    cached !== nothing && return cached
+    if cached !== nothing && SOURCE_INDEX_DIRS[] == dirs
+        return cached
+    end
 
     by_corpus = (
         netlogo_dist = Dict{String, Vector{String}}(),
@@ -107,8 +141,8 @@ function source_index()
     )
     modelingcommons_ids = Dict{String, String}()
 
-    for (corpus_name, root) in pairs(SOURCE_SEARCH_DIRS)
-        isdir(root) || continue
+    for (corpus_name, root) in pairs(dirs)
+        !isempty(root) && isdir(root) || continue
         for (dirpath, _, filenames) in walkdir(root)
             for filename in filenames
                 endswith(lowercase(filename), ".nlogo") || continue
@@ -119,11 +153,11 @@ function source_index()
         end
     end
 
-    if isdir(SOURCE_SEARCH_DIRS.modelingcommons)
-        for entry in readdir(SOURCE_SEARCH_DIRS.modelingcommons)
+    if !isempty(dirs.modelingcommons) && isdir(dirs.modelingcommons)
+        for entry in readdir(dirs.modelingcommons)
             match_obj = match(r"^(\d+)-", entry)
             match_obj === nothing && continue
-            model_dir = joinpath(SOURCE_SEARCH_DIRS.modelingcommons, entry, "model")
+            model_dir = joinpath(dirs.modelingcommons, entry, "model")
             isdir(model_dir) || continue
             for filename in sort(readdir(model_dir))
                 endswith(lowercase(filename), ".nlogo") || continue
@@ -135,6 +169,7 @@ function source_index()
 
     cache_value = (; by_corpus, modelingcommons_ids)
     SOURCE_INDEX_CACHE[] = cache_value
+    SOURCE_INDEX_DIRS[] = dirs
     return cache_value
 end
 
@@ -157,9 +192,13 @@ function preferred_source_corpora(wrapper_source::AbstractString)
 end
 
 function lookup_original_model_path(model_key::Symbol, benchmark_model)
-    benchmark_model isa NetLogoCompare.FileBenchmarkModel && return NetLogoCompare.nlogo_path(benchmark_model)
+    if benchmark_model isa NetLogoCompare.FileBenchmarkModel
+        p = NetLogoCompare.nlogo_path(benchmark_model)
+        return isfile(p) ? p : nothing
+    end
 
-    alias_path = get(SOURCE_PATH_ALIASES, model_key, nothing)
+    aliases = source_path_aliases(source_search_dirs())
+    alias_path = get(aliases, model_key, nothing)
     alias_path !== nothing && isfile(alias_path) && return alias_path
 
     source_text = wrapper_source_text(model_key)

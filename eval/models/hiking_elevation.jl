@@ -8,10 +8,9 @@ tracked_globals(::HikingElevationModel) = ["track-elevation"]
 world_dims(::HikingElevationModel) = (0, 261, 0, 183)
 topology(::HikingElevationModel) = (false, false)
 
-const HIKING_DIR = "/Users/username/Projects/netlogo/ClassModels/OtherClasses/HikingElevation"
-
 function netlogo_code(::HikingElevationModel)
-    asc_path = joinpath(HIKING_DIR, "Clipped-Grayson.asc")
+    hiking_dir = classmodels_dir("OtherClasses", "HikingElevation"; model = "HikingElevation")
+    asc_path = joinpath(hiking_dir, "Clipped-Grayson.asc")
     return """
     extensions [gis]
 

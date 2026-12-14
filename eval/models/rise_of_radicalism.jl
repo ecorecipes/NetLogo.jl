@@ -8,14 +8,13 @@ tracked_globals(::RiseOfRadicalismModel) = ["percent-radicals", "overtaken-towns
 world_dims(::RiseOfRadicalismModel) = (-377, 377, -277, 277)
 topology(::RiseOfRadicalismModel) = (true, true)
 
-const RADICALISM_DIR = "/Users/username/Projects/netlogo/ClassModels/CSS645Models/Rise_of_Radicalism"
-
 function netlogo_code(::RiseOfRadicalismModel)
-    png_path = joinpath(RADICALISM_DIR, "data", "KIMB_1.png")
-    dem_path = joinpath(RADICALISM_DIR, "data", "KIMB_DEM_1.asc")
-    tslb_path = joinpath(RADICALISM_DIR, "data", "KIMB_YSLB_2.asc")
-    veg_path = joinpath(RADICALISM_DIR, "data", "KIMB_VEG_1.asc")
-    wet_path = joinpath(RADICALISM_DIR, "data", "KIMB_WET_2.asc")
+    radicalism_dir = classmodels_dir("CSS645Models", "Rise_of_Radicalism"; model = "Rise of Radicalism")
+    png_path = joinpath(radicalism_dir, "data", "KIMB_1.png")
+    dem_path = joinpath(radicalism_dir, "data", "KIMB_DEM_1.asc")
+    tslb_path = joinpath(radicalism_dir, "data", "KIMB_YSLB_2.asc")
+    veg_path = joinpath(radicalism_dir, "data", "KIMB_VEG_1.asc")
+    wet_path = joinpath(radicalism_dir, "data", "KIMB_WET_2.asc")
     return """
     extensions [gis nw]
 

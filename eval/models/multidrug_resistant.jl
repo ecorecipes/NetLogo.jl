@@ -8,10 +8,9 @@ tracked_globals(::MultidrugResistantModel) = ["dead-patients", "recovered-patien
 world_dims(::MultidrugResistantModel) = (-102, 102, -64, 64)
 topology(::MultidrugResistantModel) = (false, false)
 
-const MDR_DIR = "/Users/username/Projects/netlogo/ClassModels/CSS600Models/MultidrugResistant"
-
 function netlogo_code(::MultidrugResistantModel)
-    asc_path = joinpath(MDR_DIR, "data", "mincosf1.asc")
+    mdr_dir = classmodels_dir("CSS600Models", "MultidrugResistant"; model = "MultidrugResistant")
+    asc_path = joinpath(mdr_dir, "data", "mincosf1.asc")
     return """
     extensions [gis]
 

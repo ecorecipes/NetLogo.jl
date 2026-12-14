@@ -47,15 +47,31 @@ traj = only(NetLogoCompare.run_julia_trajectories(model, [1]))
 (length(traj.ticks), sort!(collect(keys(traj.values))))
 ```
 
-## Java NetLogo dependency
+## Java NetLogo and external corpus dependencies
 
-The comparison harness expects a local NetLogo 6.4.0 installation. By default it looks under the sibling `NetLogo-dist/NetLogo-6.4.0-64` directory. If your installation lives elsewhere, set:
+The comparison harness expects a local NetLogo 6.4.0 installation when running `simple` or
+`calibrated` comparisons against Java NetLogo. Download NetLogo 6.4.0 from
+<https://ccl.northwestern.edu/netlogo/download.shtml> and configure its location via
+`ENV["NETLOGO_HOME"]` (or `ENV["NETLOGO_DATA_DIR"]`, or programmatically before calling
+comparison functions):
 
 ```julia
 NetLogoCompare.NETLOGO_DIR[] = "/path/to/NetLogo-6.4.0-64"
 ```
 
-before running the comparison functions directly from Julia.
+Most models in `eval/models/` are self-contained. Nine models load external files that are
+not distributed in this repository and are configured through environment variables:
+
+- `NETLOGO_DATA_DIR`: optional parent folder containing `ClassModels/`,
+  `modelingcommons/`, `NetLogo-dist/NetLogo-6.4.0-64/`, and/or `model-zoo/`.
+- `NETLOGO_CLASSMODELS_DIR`: path to the GMU CSS `ClassModels` directory required by the
+  six GIS benchmark models (`bomb_scenario`, `diffusion_of_hiv`, `hiking_elevation`,
+  `multidrug_resistant`, `rise_of_radicalism`, `sleuth_landuse`).
+- `NETLOGO_MODELINGCOMMONS_DIR`: path to downloaded Modeling Commons `.nlogo` archives
+  required by the three file-backed models (`daisyworld`, `dla`, `ethnocentrism`).
+
+If an external file is missing, the harness raises a clear error naming the expected
+corpus and environment variable.
 
 ## Results
 

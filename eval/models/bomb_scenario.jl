@@ -8,10 +8,9 @@ tracked_globals(::BombScenarioModel) = ["arrestedTotal"]
 world_dims(::BombScenarioModel) = (-46, 46, -267, 267)
 topology(::BombScenarioModel) = (false, false)
 
-const BOMB_SCENARIO_DIR = "/Users/username/Projects/netlogo/ClassModels/CSS645Models/BombScenario"
-
 function netlogo_code(::BombScenarioModel)
-    asc_path = joinpath(BOMB_SCENARIO_DIR, "lenfant_new_clipped3.asc")
+    bomb_dir = classmodels_dir("CSS645Models", "BombScenario"; model = "BombScenario")
+    asc_path = joinpath(bomb_dir, "lenfant_new_clipped3.asc")
     return """
     extensions [ gis ]
 

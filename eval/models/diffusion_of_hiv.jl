@@ -8,11 +8,10 @@ tracked_globals(::DiffusionOfHIVModel) = ["pct-infected"]
 world_dims(::DiffusionOfHIVModel) = (-200, 200, -200, 200)
 topology(::DiffusionOfHIVModel) = (true, true)
 
-const HIV_DIR = "/Users/username/Projects/netlogo/ClassModels/CSS600Models/DiffusionOfHIV"
-
 function netlogo_code(::DiffusionOfHIVModel)
-    prj_path = joinpath(HIV_DIR, "data", "states.prj")
-    shp_path = joinpath(HIV_DIR, "data", "states.shp")
+    hiv_dir = classmodels_dir("CSS600Models", "DiffusionOfHIV"; model = "DiffusionOfHIV")
+    prj_path = joinpath(hiv_dir, "data", "states.prj")
+    shp_path = joinpath(hiv_dir, "data", "states.shp")
     return """
     extensions [ gis ]
 

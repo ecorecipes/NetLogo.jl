@@ -8,13 +8,12 @@ tracked_globals(::SleuthModel) = ["urbantotal", "purbantotal", "concentration"]
 world_dims(::SleuthModel) = (-376, 376, -376, 376)
 topology(::SleuthModel) = (true, true)
 
-const SLEUTH_DIR = "/Users/username/Projects/netlogo/ClassModels/OtherClasses/Politics_of_LandUse"
-
 function netlogo_code(::SleuthModel)
-    urban_path = joinpath(SLEUTH_DIR, "urbandclr3.asc")
-    county_path = joinpath(SLEUTH_DIR, "countyls.asc")
-    excluded_path = joinpath(SLEUTH_DIR, "excludedlr.asc")
-    road_path = joinpath(SLEUTH_DIR, "rasterroad.asc")
+    sleuth_dir = classmodels_dir("OtherClasses", "Politics_of_LandUse"; model = "Sleuth LandUse")
+    urban_path = joinpath(sleuth_dir, "urbandclr3.asc")
+    county_path = joinpath(sleuth_dir, "countyls.asc")
+    excluded_path = joinpath(sleuth_dir, "excludedlr.asc")
+    road_path = joinpath(sleuth_dir, "rasterroad.asc")
     return """
     extensions [ gis ]
 

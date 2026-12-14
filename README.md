@@ -89,6 +89,29 @@ gui = pluto_gui(model; seed=1, port=8081, width=1000, height=800)
 gui
 ```
 
+## Interactive Pluto Notebooks
+
+The `vignettes/` directory provides **156 interactive [Pluto.jl](https://plutojl.org/)
+notebooks**, one for every benchmark model in `eval/models/`. Each notebook embeds a live
+NetLogo-style browser interface (`setup`, `go once`, `go`, monitors, plots, and parameter
+sliders) powered by `pluto_gui` and `vignettes/_support.jl`.
+
+Install `Pluto` once (it is kept out of `NetLogo.jl`'s runtime dependencies) and launch
+any notebook from a local clone:
+
+```bash
+julia -e 'using Pkg; Pkg.add("Pluto")'
+julia --project=. -e 'using Pluto; Pluto.run(notebook = "vignettes/ants/ants.jl")'
+```
+
+147 of the 156 notebooks run out of the box with no external data. The 6 GIS ClassModels
+notebooks (`bomb_scenario`, `diffusion_of_hiv`, `hiking_elevation`, `multidrug_resistant`,
+`rise_of_radicalism`, `sleuth_landuse`) and 3 Modeling Commons file-backed notebooks
+(`daisyworld`, `dla`, `ethnocentrism`) read external datasets configured via environment
+variables (`NETLOGO_DATA_DIR`, `NETLOGO_CLASSMODELS_DIR`, `NETLOGO_MODELINGCOMMONS_DIR`,
+and optionally `NETLOGO_HOME` / `NETLOGO_MODELS_DIR`). See the
+[Interactive Notebooks](docs/src/notebooks.md) documentation page for details.
+
 ## Documentation
 
 The full manual is built with Documenter.jl from `docs/` and is configured for GitHub Pages deployment from this repository.

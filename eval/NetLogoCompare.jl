@@ -82,12 +82,21 @@ using Random
 
 const NETLOGO_DIR = Ref{String}("")
 
+"""Return the optional base directory for external NetLogo corpora (`ENV["NETLOGO_DATA_DIR"]`)."""
+netlogo_data_dir() = strip(get(ENV, "NETLOGO_DATA_DIR", ""))
+
 function netlogo_dir()
     if isempty(NETLOGO_DIR[])
-        candidates = [
-            joinpath(@__DIR__, "..", "..", "NetLogo-dist", "NetLogo-6.4.0-64"),
-            joinpath(@__DIR__, "..", "NetLogo-dist", "NetLogo-6.4.0-64"),
-        ]
+        candidates = String[]
+        for envvar in ("NETLOGO_HOME", "NETLOGO_DIR")
+            val = strip(get(ENV, envvar, ""))
+            !isempty(val) && push!(candidates, val)
+        end
+        data_dir = netlogo_data_dir()
+        if !isempty(data_dir)
+            push!(candidates, joinpath(data_dir, "NetLogo-dist", "NetLogo-6.4.0-64"))
+            push!(candidates, joinpath(data_dir, "NetLogo-6.4.0-64"))
+        end
         for c in candidates
             if isdir(c)
                 NETLOGO_DIR[] = c
@@ -96,7 +105,8 @@ function netlogo_dir()
         end
         error(
             """NetLogo installation not found.
-            Set NetLogoCompare.NETLOGO_DIR[] = "/path/to/NetLogo-6.4.0-64" """
+            Download NetLogo 6.4.0 from https://ccl.northwestern.edu/netlogo/download.shtml
+            and set ENV["NETLOGO_HOME"] (or ENV["NETLOGO_DATA_DIR"], or NetLogoCompare.NETLOGO_DIR[] = "/path/to/NetLogo-6.4.0-64")."""
         )
     end
     return NETLOGO_DIR[]
@@ -158,8 +168,43 @@ go_command(::AbstractBenchmarkModel) = "go"
 
 const SEP = "@#\$#@#\$#@"
 
-project_root() = normpath(joinpath(@__DIR__, "..", ".."))
-modelingcommons_root() = joinpath(project_root(), "modelingcommons")
+function modelingcommons_root()
+    explicit = strip(get(ENV, "NETLOGO_MODELINGCOMMONS_DIR", ""))
+    !isempty(explicit) && return explicit
+    data_dir = netlogo_data_dir()
+    !isempty(data_dir) && return joinpath(data_dir, "modelingcommons")
+    return ""
+end
+
+function classmodels_root()
+    explicit = strip(get(ENV, "NETLOGO_CLASSMODELS_DIR", ""))
+    !isempty(explicit) && return explicit
+    data_dir = netlogo_data_dir()
+    !isempty(data_dir) && return joinpath(data_dir, "ClassModels")
+    return ""
+end
+
+function classmodels_dir(parts::AbstractString...; model::AbstractString = join(parts, "/"))
+    root = classmodels_root()
+    if isempty(root)
+        error(
+            """External GIS/ClassModels data for $(model) is not configured.
+            Download the GMU CSS ClassModels corpus and either:
+              - set ENV["NETLOGO_CLASSMODELS_DIR"] = "/path/to/ClassModels", or
+              - set ENV["NETLOGO_DATA_DIR"] = "/path/to/data" containing a ClassModels/ subdirectory.
+            Expected subdirectory: $(joinpath("ClassModels", parts...))"""
+        )
+    end
+    dir = joinpath(root, parts...)
+    if !isdir(dir)
+        error(
+            """External GIS/ClassModels directory not found at $(dir) for $(model).
+            Ensure the GMU CSS ClassModels corpus is downloaded under $(root)
+            (set ENV["NETLOGO_CLASSMODELS_DIR"] or ENV["NETLOGO_DATA_DIR"] accordingly)."""
+        )
+    end
+    return dir
+end
 
 function nlogo_sections(source::AbstractString)
     parts = split(String(source), SEP; keepempty = true)
@@ -176,7 +221,16 @@ function replace_nlogo_section(source::AbstractString, index::Int, replacement::
 end
 
 function full_nlogo_source(model::FileBenchmarkModel)
-    return read(nlogo_path(model), String)
+    path = nlogo_path(model)
+    if isempty(path) || !isfile(path)
+        error(
+            """External .nlogo model file not found for $(model_name(model)): $(isempty(path) ? "<unconfigured>" : path).
+            Download the model from Modeling Commons (https://modelingcommons.org/) and either:
+              - set ENV["NETLOGO_MODELINGCOMMONS_DIR"] = "/path/to/modelingcommons", or
+              - set ENV["NETLOGO_DATA_DIR"] = "/path/to/data" containing a modelingcommons/ subdirectory."""
+        )
+    end
+    return read(path, String)
 end
 
 function ensure_random_seed_inputbox(source::AbstractString)
