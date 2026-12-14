@@ -2,44 +2,22 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    tags: ['*']
   pull_request:
-
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+
+permissions:
+  contents: write
+  statuses: write
+
 jobs:
-  test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: "1.13"
-
-      - uses: julia-actions/cache@v2
-
-      - name: Instantiate
-        run: julia --color=yes --project=. -e 'using Pkg; Pkg.instantiate()'
-
-      - name: Run tests
-        run: julia --color=yes --project=. -e 'using Pkg; Pkg.test()'
-
-  format:
-    name: Formatter check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: '1'
-      - name: Check formatting with Runic.jl
-        run: |
-          julia -e '
-            using Pkg
-            Pkg.activate(; temp=true)
-            Pkg.add(name="Runic", version="1")
-            using Runic
-            exit(Runic.main(["--check", "--diff", "."]))'
+  ci:
+    uses: ecorecipes/.github/.github/workflows/ci-julia.yml@main
+    with:
+      run-docs: true
+      run-readme-doctest: false
